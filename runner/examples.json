@@ -1,0 +1,106 @@
+[
+  {
+    "post": "kmp-01-intuition-and-prefix-function",
+    "lang": "python",
+    "slot": 0,
+    "sha256": "f67f4734f6ed8c65e3a32c67a20f8e75bb9ac77eb2fccf0f60e6319228ce7f89",
+    "label": "计算 ABABACA、AABAABAAA 的前缀函数",
+    "fixture": ""
+  },
+  {
+    "post": "kmp-01-intuition-and-prefix-function",
+    "lang": "cpp",
+    "slot": 0,
+    "sha256": "7fbb55ae4e59dd7233f6cf1af95d47b44609eeb15b0914ff840ed9229e1fc4dc",
+    "label": "compute_pi(\"ABABACA\")",
+    "fixture": "compute_pi"
+  },
+  {
+    "post": "kmp-01-intuition-and-prefix-function",
+    "lang": "ts",
+    "slot": 0,
+    "sha256": "2b9653a91a386fbb539676c781b4ff70c168118e3db88def7661380bcf8537c2",
+    "label": "computePrefixFunction(\"ABABACA\")",
+    "fixture": "JSON.stringify(computePrefixFunction(\"ABABACA\"))"
+  },
+  {
+    "post": "kmp-02-matching-animation-and-amortized-proof",
+    "lang": "python",
+    "slot": 1,
+    "sha256": "7ecb8408047a197e5721bd7df619b8357bd4e9874a19cb549612d05fde70b164",
+    "label": "匹配 ABABABABABA 中的 ABABA",
+    "fixture": ""
+  },
+  {
+    "post": "kmp-02-matching-animation-and-amortized-proof",
+    "lang": "cpp",
+    "slot": 1,
+    "sha256": "58cbdbf1f8c5a2ecc230768ab713aa3fd77779354477db8f677db479b9e9ef55",
+    "label": "build_nextval(\"ABABACA\")",
+    "fixture": "build_nextval"
+  },
+  {
+    "post": "kmp-03-automaton-and-string-applications",
+    "lang": "python",
+    "slot": 2,
+    "sha256": "84c6e4732c64126ef9887e88e7e48dc586b9c64be990ff372a2fa9c52e3fa6e1",
+    "label": "判断 abab 和 abac 是否由子串重复组成",
+    "fixture": "print(\"abab:\", repeated_substring_pattern(\"abab\"))\nprint(\"abac:\", repeated_substring_pattern(\"abac\"))"
+  },
+  {
+    "post": "kmp-03-automaton-and-string-applications",
+    "lang": "python",
+    "slot": 3,
+    "sha256": "f978dfef5c9bc0873a2ffa952b921323d020463af076e4692401152af8eb7955",
+    "label": "用 aba 构造自动机，依次读入 ababa",
+    "fixture": "table = build_kmp_automaton(\"aba\")\nstate = 0\nsteps = [0]\nfor c in \"ababa\":\n    state = table[state][ord(c) - 97]\n    steps.append(state)\nprint(\"状态:\", steps)"
+  },
+  {
+    "post": "kmp-03-automaton-and-string-applications",
+    "lang": "python",
+    "slot": 4,
+    "sha256": "43c0136a9f4f9042655061fca9a687f4ffe8eedf3a70143406071284ed5993f2",
+    "label": "count_prefix_occurrences(\"ababa\")",
+    "fixture": "print(count_prefix_occurrences(\"ababa\"))"
+  },
+  {
+    "post": "llm-2026-11-domestic-open-and-cost-strategy",
+    "lang": "ts",
+    "slot": 1,
+    "sha256": "e0bea3369855dd205a678ecd7eb7f48ed87ac6cddae7b355c4ffcb025ae7e41e",
+    "label": "12,000 个词元 · 跨文件编辑 · 深度推理 · 非私有请求",
+    "fixture": "JSON.stringify(routeModel({promptTokens:12000,requiresMultiFileEdit:true,requiresDeepReasoning:true,maxLatencyMs:3000,privacyStrict:false}),null,2)"
+  },
+  {
+    "post": "transformer-01-architecture-and-attention",
+    "lang": "python",
+    "slot": 5,
+    "sha256": "0fb9b9b8627f1cdb35dbacbbd34e5dc79c12d0f09059eb587d90e602f4ee6da4",
+    "label": "因果注意力 · 1 批 × 4 个词元 × 8 维 · 2 头",
+    "fixture": "attention"
+  },
+  {
+    "post": "transformer-02-positional-encoding-and-rope",
+    "lang": "python",
+    "slot": 6,
+    "sha256": "bf064cb23fead398e7e11f6f9e2734b842b2d12d10cad32bd0234713cf8903f0",
+    "label": "RoPE · 比较相距 7 的两组位置 · 8 维",
+    "fixture": "rope"
+  },
+  {
+    "post": "transformer-03-ffn-swiglu-rmsnorm-and-training",
+    "lang": "python",
+    "slot": 7,
+    "sha256": "aa6e57f4d59091f6d28d3efdef0a6847c155feb631b8faf1504d412b1eb21418",
+    "label": "解码器 · 词表 16 · 1 层 · 2 头 · 8 维",
+    "fixture": "decoder"
+  },
+  {
+    "post": "transformer-04-kv-cache-gqa-and-flashattention",
+    "lang": "python",
+    "slot": 8,
+    "sha256": "d0905c532dec68a22c1fecb1beaddc5c2bc443659fb8e781f7ba284bfdb874e2",
+    "label": "GQA · 2 个查询头 · 1 个缓存头 · 4 + 3 个词元",
+    "fixture": "cache"
+  }
+]

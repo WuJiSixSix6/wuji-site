@@ -6,7 +6,7 @@ import { brotliCompress, gzip, constants } from 'node:zlib';
 const br = promisify(brotliCompress);
 const gz = promisify(gzip);
 const files = (await readdir('dist', { recursive: true })).filter((name) =>
-  /\.(?:html|css|js|json|svg|xml|txt)$/.test(name),
+  /\.(?:html|css|js|json|svg|xml|txt|wasm)$/.test(name),
 );
 
 let original = 0;
@@ -35,5 +35,5 @@ async function worker() {
 }
 await Promise.all([worker(), worker()]);
 console.log(
-  `Precompressed text files: ${original} bytes → ${compressed} bytes (Brotli), gzip fallback included.`,
+  `Precompressed static files: ${original} bytes → ${compressed} bytes (Brotli), gzip fallback included.`,
 );

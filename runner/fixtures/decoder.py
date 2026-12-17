@@ -1,0 +1,5 @@
+model = prepare(ModernTransformerLM(vocab_size=16, d_model=8, n_layers=1, n_heads=2, max_len=4))
+idx = tokens()
+logits, loss = model(idx, targets=idx)
+print("logits:", tuple(logits.shape))
+print("交叉熵:", round(loss.item(), 5))

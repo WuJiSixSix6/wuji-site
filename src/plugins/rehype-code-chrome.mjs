@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { visit } from 'unist-util-visit';
 
 const LANG_LABELS = {
@@ -31,10 +33,28 @@ const LANG_LABELS = {
   text: 'Text',
 };
 
-/**
- * Rehype plugin that wraps Shiki <pre class="astro-code"> blocks in a luxury
- * chrome container with traffic dots, language label, and a copy button.
- */
+const approved = JSON.parse(
+  readFileSync(new URL('../../runner/examples.json', import.meta.url), 'utf8'),
+);
+const text = (value) => ({ type: 'text', value });
+const element = (tagName, properties, ...children) => ({
+  type: 'element',
+  tagName,
+  properties,
+  children,
+});
+
+function exampleFor(node, lang) {
+  const lines = [];
+  const content = (n) => (n.type === 'text' ? n.value : (n.children ?? []).map(content).join(''));
+  visit(node, 'element', (n) => {
+    if (n.properties?.className?.includes('line')) lines.push(content(n));
+  });
+  const source = (lines.length ? lines.join('\n') : content(node)).trim();
+  const hash = createHash('sha256').update(source).digest('hex');
+  return approved.find((e) => e.lang === lang && e.sha256 === hash);
+}
+
 export default function rehypeCodeChrome() {
   return (tree) => {
     visit(tree, 'element', (node, index, parent) => {
@@ -56,58 +76,58 @@ export default function rehypeCodeChrome() {
         className: [...existingClass, 'wuji-code-pre'],
       };
 
-      const wrapper = {
-        type: 'element',
-        tagName: 'div',
-        properties: {
-          className: ['wuji-code-block'],
-          'data-lang': langRaw,
-        },
-        children: [
-          {
-            type: 'element',
-            tagName: 'div',
-            properties: { className: ['wuji-code-header'] },
-            children: [
-              {
-                type: 'element',
-                tagName: 'div',
-                properties: { className: ['wuji-code-dots'] },
-                children: [
-                  { type: 'element', tagName: 'span', properties: { className: ['dot'] }, children: [] },
-                  { type: 'element', tagName: 'span', properties: { className: ['dot'] }, children: [] },
-                  { type: 'element', tagName: 'span', properties: { className: ['dot'] }, children: [] },
-                  {
-                    type: 'element',
-                    tagName: 'span',
-                    properties: { className: ['wuji-code-lang'] },
-                    children: [{ type: 'text', value: langLabel }],
-                  },
-                ],
-              },
-              {
-                type: 'element',
-                tagName: 'button',
-                properties: {
-                  type: 'button',
-                  className: ['wuji-copy-btn'],
-                  'aria-label': '复制代码',
-                },
-                children: [
-                  {
-                    type: 'element',
-                    tagName: 'span',
-                    properties: { className: ['wuji-copy-label'] },
-                    children: [{ type: 'text', value: '复制' }],
-                  },
-                ],
-              },
-            ],
-          },
-          node,
-        ],
-      };
-
+      const example = exampleFor(node, langRaw);
+      const tiny = example?.post.startsWith('transformer-');
+      const actions = element(
+        'div',
+        { className: ['wuji-actions'] },
+        element(
+          'button',
+          { type: 'button', className: ['wuji-copy-btn'], 'aria-label': '复制代码' },
+          element('span', { className: ['wuji-copy-label'] }, text('复制')),
+        ),
+      );
+      const header = element(
+        'div',
+        { className: ['wuji-code-header'] },
+        element('span', { className: ['wuji-code-lang'] }, text(langLabel)),
+        actions,
+      );
+      const wrapper = element('div', { className: ['wuji-code-block'], 'data-lang': langRaw }, header);
+      if (example) {
+        wrapper.properties['data-example'] = example.sha256;
+        actions.children.push(
+          element(
+            'button',
+            {
+              type: 'button',
+              className: ['wuji-run'],
+              hidden: true,
+              title: tiny ? '本机运行 · 轻量张量实现，缩小输入和模型规模' : '在本机隔离运行固定示例',
+            },
+            text(tiny ? '运行小样例' : '运行示例'),
+          ),
+        );
+        wrapper.children.push(
+          element(
+            'div',
+            { className: ['wuji-result'], hidden: true },
+            element(
+              'div',
+              { className: ['wuji-run-info'] },
+              element('span', { role: 'status', 'aria-live': 'polite' }),
+              element('button', { type: 'button', 'aria-label': '关闭并清空运行结果' }, text('收起')),
+            ),
+            element(
+              'div',
+              { className: ['wuji-fixture'] },
+              text((tiny ? '本机 · 轻量张量实现（非原生 PyTorch） · ' : '本机 · ') + example.label),
+            ),
+            element('samp', { hidden: true }),
+          ),
+        );
+      }
+      wrapper.children.push(node);
       parent.children[index] = wrapper;
     });
   };

@@ -270,6 +270,8 @@ const relatedPosts = getRelatedPosts(post, allPosts, 2);
   }
 </style>
 <script>
+  import '../../scripts/examples';
+
   async function copyText(label: HTMLElement, text: string) {
     const previous = label.textContent;
     try {
@@ -284,7 +286,7 @@ const relatedPosts = getRelatedPosts(post, allPosts, 2);
   share.addEventListener('click', () => copyText(share, location.href));
   document.querySelectorAll<HTMLElement>('.wuji-code-block').forEach((block) => {
     const label = block.querySelector<HTMLElement>('.wuji-copy-label')!;
-    block.querySelector('button')?.addEventListener('click', () => {
+    block.querySelector('.wuji-copy-btn')?.addEventListener('click', () => {
       const lines = Array.from(block.querySelectorAll('.line')).map((line) => line.textContent);
       copyText(
         label,

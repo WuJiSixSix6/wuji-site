@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/precompress.mjs",
+    "test:examples": "node runner/check.mjs",
+    "build": "npm run test:examples && astro build && node scripts/precompress.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
@@ -27,6 +28,7 @@
   "devDependencies": {
     "@tailwindcss/typography": "^0.5.20",
     "@types/node": "^26.6.6",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "wabt": "1.0.39"
   }
 }

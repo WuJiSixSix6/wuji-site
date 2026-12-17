@@ -33,7 +33,6 @@ function parseAttrs(attrString = '') {
 }
 
 function renderBilibiliHtml(bvid, title = '哔哩哔哩视频', page = '1') {
-  const safeBv = escapeHtml(bvid);
   const safePage = escapeHtml(String(page || '1'));
   const safeTitle = escapeHtml(title || `Bilibili · ${bvid}`);
   const src = `https://player.bilibili.com/player.html?bvid=${encodeURIComponent(bvid)}&page=${encodeURIComponent(safePage)}&high_quality=1&danmaku=0&autoplay=0`;
@@ -54,8 +53,6 @@ function renderBilibiliHtml(bvid, title = '哔哩哔哩视频', page = '1') {
     <iframe
       src="${src}"
       title="${safeTitle}"
-      scrolling="no"
-      frameborder="0"
       allowfullscreen="true"
       loading="lazy"
       referrerpolicy="no-referrer-when-downgrade"
@@ -85,7 +82,6 @@ function renderYoutubeHtml(videoId, title = 'YouTube 视频') {
     <iframe
       src="${src}"
       title="${safeTitle}"
-      frameborder="0"
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
       allowfullscreen
       loading="lazy"

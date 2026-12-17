@@ -40,4 +40,4 @@ jobs:
           chmod 600 ~/.ssh/id_ed25519
           PORT="${SERVER_PORT:-22}"
           ssh-keyscan -p "$PORT" -H "$SERVER_HOST" >> ~/.ssh/known_hosts
-          rsync -avz --delete -e "ssh -p $PORT -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=yes" dist/ "${SERVER_USER}@${SERVER_HOST}:/var/www/wuji-site/"
+          rsync -avz --checksum --delay-updates --delete-delay -e "ssh -p $PORT -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=yes" dist/ "${SERVER_USER}@${SERVER_HOST}:/var/www/wuji-site/"

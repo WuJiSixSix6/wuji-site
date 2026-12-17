@@ -1,533 +1,243 @@
-@import "tailwindcss";
-@import "katex/dist/katex.min.css";
+@import 'tailwindcss';
 
-/* =========================================================
-   宋画墨分五彩 · 宣纸策展级色彩与排版体系
-   Default: 宣纸本白 (Raw Xuan Paper & Pine-Soot Ink)
-   .dark:   端砚墨夜 (Antique Inkstone Nocturnal Mode)
-   ========================================================= */
+@font-face {
+  font-family: WujiBrush;
+  src: url('../assets/fonts/wuji.woff2') format('woff2');
+  font-display: swap;
+}
 :root {
-  --bg-canvas: #f6f3ec;
-  --bg-surface: #fbf9f4;
-  --bg-elevated: #eee9de;
-  --bg-glass: rgba(246, 243, 236, 0.92);
-  --ink-primary: #1c1b18;
-  --text-primary: #1c1b18;
-  --text-secondary: #524f48;
-  --text-muted: #8a8478;
-  --accent-seal: #9e2a22;
-  --accent-seal-soft: rgba(158, 42, 34, 0.075);
-  --accent-gold: #9e2a22;
-  --accent-gold-soft: rgba(158, 42, 34, 0.075);
-  --accent-jade: #465d5e;
-  --accent-jade-soft: rgba(70, 93, 94, 0.08);
-  --accent-amber: #7d6238;
-  --accent-crimson: #9e2a22;
-  --border-hairline: rgba(28, 27, 24, 0.11);
-  --border-strong: rgba(28, 27, 24, 0.24);
-  --spotlight-color: rgba(28, 27, 24, 0.036);
-
-  --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", Georgia, serif;
-  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
-  --font-calligraphy: "Kaiti SC", "STKaiti", "KaiTi", "BiauKai", "Songti SC", serif;
-  --font-display: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
-  --font-mono: "SFMono-Regular", Menlo, Monaco, Consolas, ui-monospace, monospace;
+  --bg-canvas: #faf8f1;
+  --bg-surface: #fffdf7;
+  --bg-elevated: #f3efe4;
+  --bg-glass: rgba(251, 249, 242, 0.94);
+  --ink-primary: #142c2b;
+  --text-primary: #1c302d;
+  --text-secondary: #425350;
+  --text-muted: #696c61;
+  --accent-seal: #b63d2d;
+  --accent-seal-soft: #b63d2d0e;
+  --accent-jade: #16645b;
+  --accent-jade-soft: #16645b10;
+  --accent-amber: #96621e;
+  --accent-crimson: #b53f31;
+  --border-hairline: #5c492d25;
+  --border-strong: #5c492d50;
+  --gilt: #bb9154;
+  --shadow: 0 6px 22px #4732150a, 0 1px 3px #47321505;
+  --font-serif:
+    'Songti SC', STSong, 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', Georgia, serif;
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC',
+    'Microsoft YaHei', sans-serif;
+  --font-calligraphy: 'Kaiti SC', STKaiti, KaiTi, 'BiauKai', var(--font-serif);
+  --font-mono: 'SFMono-Regular', Menlo, Monaco, Consolas, ui-monospace, monospace;
+  --font-brush: WujiBrush, var(--font-calligraphy);
+  --font-display: var(--font-brush);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-
 html.dark {
-  --bg-canvas: #121210;
-  --bg-surface: #181715;
-  --bg-elevated: #211f1c;
-  --bg-glass: rgba(18, 18, 16, 0.92);
-  --ink-primary: #e7e2d7;
-  --text-primary: #e7e2d7;
-  --text-secondary: #a7a195;
-  --text-muted: #706b61;
-  --accent-seal: #c44a40;
-  --accent-seal-soft: rgba(196, 74, 64, 0.12);
-  --accent-gold: #c44a40;
-  --accent-gold-soft: rgba(196, 74, 64, 0.12);
-  --accent-jade: #7fa09d;
-  --accent-jade-soft: rgba(127, 160, 157, 0.11);
-  --accent-amber: #b89a67;
-  --accent-crimson: #c44a40;
-  --border-hairline: rgba(231, 226, 215, 0.1);
-  --border-strong: rgba(231, 226, 215, 0.22);
-  --spotlight-color: rgba(231, 226, 215, 0.045);
+  color-scheme: dark;
+  --bg-canvas: #081822;
+  --bg-surface: #102531;
+  --bg-elevated: #1a3340;
+  --bg-glass: rgba(8, 24, 34, 0.94);
+  --ink-primary: #fff4d7;
+  --text-primary: #f1eddf;
+  --text-secondary: #c0cfcb;
+  --text-muted: #99adae;
+  --accent-seal: #ff9174;
+  --accent-seal-soft: #ff917416;
+  --accent-jade: #7cd6be;
+  --accent-jade-soft: #7cd6be16;
+  --accent-amber: #eac88b;
+  --accent-crimson: #f07b66;
+  --border-hairline: #f8e9c823;
+  --border-strong: #f8e9c84d;
+  --gilt: #dcb579;
+  --shadow: 0 6px 22px #0002;
 }
-
 @layer base {
   html {
-    background-color: var(--bg-canvas);
+    background: var(--bg-canvas);
     color: var(--text-primary);
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
-    font-feature-settings: "kern" 1, "liga" 1;
   }
-
   body {
     min-height: 100vh;
-    background-color: var(--bg-canvas);
-    color: var(--text-primary);
-    overflow-x: hidden;
-    transition: background-color 0.35s ease, color 0.35s ease;
+    background: radial-gradient(ellipse 90% 600px at 80% 0, var(--accent-jade-soft), transparent);
+    overflow-wrap: break-word;
   }
-
+  body.landscape {
+    background: none;
+  }
   ::selection {
-    background-color: rgba(158, 42, 34, 0.16);
-    color: var(--text-primary);
+    background: #bc563638;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent-jade);
+    outline-offset: 4px;
+  }
+  button,
+  select,
+  summary {
+    cursor: pointer;
+  }
+  [hidden] {
+    display: none !important;
+  }
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
   }
 }
-
-.font-editorial { font-family: var(--font-serif); }
-.font-calligraphy { font-family: var(--font-calligraphy); }
-
-/* Vertical Classical Inscription (立轴题跋) */
-.vertical-inscription {
-  writing-mode: vertical-rl;
-  text-orientation: upright;
-  letter-spacing: 0.32em;
+.skip {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  background: var(--bg-surface);
+  z-index: 60;
+  padding: 10px;
 }
-
-/* Authentic Traditional Square Seal (古朴朱砂印) */
+.skip:focus {
+  top: 12px;
+}
+.shell {
+  width: min(1160px, 88%);
+  margin-inline: auto;
+}
+@media (max-width: 800px) {
+  .shell {
+    width: calc(100% - 40px);
+  }
+}
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+.icon-btn:hover {
+  color: var(--accent-seal);
+  background: var(--accent-seal-soft);
+}
+.icon-btn:active {
+  transform: scale(0.92);
+}
+.font-editorial {
+  font-family: var(--font-serif);
+}
+.font-calligraphy {
+  font-family: var(--font-calligraphy);
+}
 .wuji-seal {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-calligraphy);
-  color: #f6f1e7;
-  background-color: var(--accent-seal);
-  border: 1px solid rgba(246, 241, 231, 0.28);
-  box-shadow: inset 0 0 0 1px rgba(92, 16, 12, 0.28);
-  border-radius: 2px;
+  line-height: 1;
+  background: #b23a29;
+  color: #fff4de;
   user-select: none;
-  line-height: 1;
+  border: 1px solid #ac3422;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px #ffe4bb99;
 }
-
-.wuji-seal-outline {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-calligraphy);
-  color: var(--accent-seal);
-  border: 1px solid var(--accent-seal);
-  border-radius: 2px;
-  line-height: 1;
-}
-
-.ink-rule { height: 1px; border: 0; background: var(--border-hairline); }
-.ink-divider {
+.ink-rule {
   height: 1px;
   border: 0;
-  background: linear-gradient(90deg, transparent, var(--border-strong) 20%, var(--border-strong) 80%, transparent);
+  background: var(--border-hairline);
 }
-
-.wuji-glass {
-  background: var(--bg-glass);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-
-/* Editorial Paper Card (书页画框，克制锐角与细线，去 AI 气泡感) */
 .wuji-card {
   position: relative;
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  border-radius: 3px;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
   transition:
-    border-color 0.25s ease,
-    background-color 0.25s ease,
-    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    border-color 0.3s,
+    transform 0.35s var(--ease-out),
+    box-shadow 0.3s;
 }
-
-.wuji-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  background: radial-gradient(
-    320px circle at var(--mx, 50%) var(--my, 50%),
-    var(--spotlight-color),
-    transparent 65%
-  );
+@media (hover: hover) {
+  .wuji-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--border-strong);
+    box-shadow: 0 13px 36px #43341617;
+  }
 }
-
-.wuji-card:hover::after { opacity: 1; }
-.wuji-card:hover { border-color: var(--border-strong); }
-
-.ink-reveal {
-  opacity: 0;
-  transform: translateY(12px);
-  transition:
-    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
 }
-
-.ink-reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+@keyframes daybreak {
+  from {
+    clip-path: circle(0 at var(--origin));
+  }
+  to {
+    clip-path: circle(151vmax at var(--origin));
+  }
 }
-
-.ink-magnetic {
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
-  will-change: transform;
+::view-transition-old(root) {
+  animation: none;
 }
-
-/* Subtle Monochrome Paper Wash (replaces flashy AI dark gradients) */
-.cover-celestial-gold,
-.cover-jade-nebula,
-.cover-obsidian-aurora,
-.cover-crimson-ink,
-.cover-azure-void {
-  background-color: var(--bg-surface);
-  background-image: linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
+::view-transition-new(root) {
+  animation: daybreak 0.62s var(--ease-out);
 }
-
-/* =========================================================
-   Editorial Book Prose (.wuji-prose)
-   ========================================================= */
-.wuji-prose {
-  font-family: var(--font-sans);
-  font-size: 1.03rem;
-  line-height: 1.96;
-  color: var(--text-secondary);
-  letter-spacing: 0.015em;
-  word-break: break-word;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
 }
-
-.wuji-prose > *:first-child { margin-top: 0; }
-
-.wuji-prose h2 {
-  font-family: var(--font-serif);
-  font-size: 1.52rem;
-  font-weight: 700;
-  line-height: 1.4;
-  color: var(--text-primary);
-  margin-top: 3.1rem;
-  margin-bottom: 1.15rem;
-  padding-bottom: 0.55rem;
-  border-bottom: 1px solid var(--border-hairline);
-  scroll-margin-top: 5.5rem;
-  letter-spacing: 0.02em;
-}
-
-.wuji-prose h3 {
-  font-family: var(--font-serif);
-  font-size: 1.22rem;
-  font-weight: 700;
-  line-height: 1.45;
-  color: var(--text-primary);
-  margin-top: 2.2rem;
-  margin-bottom: 0.8rem;
-  scroll-margin-top: 5.5rem;
-}
-
-.wuji-prose h4 {
-  font-family: var(--font-serif);
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-top: 1.65rem;
-  margin-bottom: 0.55rem;
-  scroll-margin-top: 5.5rem;
-}
-
-.wuji-prose p { margin-top: 1.15rem; margin-bottom: 1.15rem; }
-.wuji-prose strong { color: var(--text-primary); font-weight: 600; }
-
-.wuji-prose a {
-  color: var(--text-primary);
-  text-decoration: underline;
-  text-decoration-color: var(--accent-seal);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-  transition: color 0.2s ease;
-}
-
-.wuji-prose a:hover { color: var(--accent-seal); }
-
-.wuji-prose ul,
-.wuji-prose ol { margin: 1.15rem 0; padding-left: 1.5rem; }
-.wuji-prose ul { list-style-type: disc; }
-.wuji-prose ol { list-style-type: decimal; }
-.wuji-prose li { margin: 0.48rem 0; padding-left: 0.2rem; }
-.wuji-prose li::marker { color: var(--text-muted); }
-
-.wuji-prose blockquote {
-  margin: 1.8rem 0;
-  padding: 0.9rem 1.35rem;
-  border-left: 2px solid var(--accent-seal);
-  background: var(--bg-elevated);
-  color: var(--text-primary);
-  font-family: var(--font-serif);
-  font-size: 1.02rem;
-}
-
-.wuji-prose blockquote p { margin: 0.35rem 0; }
-.wuji-prose hr { border: 0; height: 1px; margin: 2.6rem 0; background: var(--border-hairline); }
-
-.wuji-prose :not(pre) > code {
-  font-family: var(--font-mono);
-  font-size: 0.84em;
-  padding: 0.14em 0.38em;
-  border-radius: 3px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-hairline);
-  color: var(--text-primary);
-}
-
-.wuji-prose img {
-  border-radius: 3px;
-  border: 1px solid var(--border-hairline);
-  margin: 1.8rem auto;
-  max-width: 100%;
-  height: auto;
-  cursor: zoom-in;
-}
-
-.wuji-prose table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 1.8rem 0;
-  font-size: 0.92rem;
-  display: block;
-  overflow-x: auto;
-  border-top: 1.5px solid var(--text-primary);
-  border-bottom: 1.5px solid var(--text-primary);
-}
-
-.wuji-prose thead { background: transparent; }
-.wuji-prose th {
-  color: var(--text-primary);
-  font-family: var(--font-serif);
-  font-weight: 700;
-  text-align: left;
-  padding: 0.78rem 1rem;
-  border-bottom: 1px solid var(--border-strong);
-  white-space: nowrap;
-}
-.wuji-prose td { padding: 0.72rem 1rem; border-bottom: 1px solid var(--border-hairline); color: var(--text-secondary); }
-.wuji-prose tbody tr:last-child td { border-bottom: none; }
-
-/* =========================================================
-   Shiki Dual-Theme Code Block (素雅刊刻代码框)
-   ========================================================= */
-.wuji-code-block {
-  margin: 1.75rem 0;
-  border-radius: 3px;
-  overflow: hidden;
-  border: 1px solid var(--border-hairline);
-  background: #f2eee4;
-}
-
-html.dark .wuji-code-block { background: #141311; }
-
-.wuji-code-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.5rem 0.9rem;
-  background: var(--bg-elevated);
-  border-bottom: 1px solid var(--border-hairline);
-}
-
-.wuji-code-dots { display: flex; align-items: center; gap: 0.4rem; }
-.wuji-code-dots .dot { display: none; }
-
-.wuji-code-lang {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.wuji-copy-btn {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.2rem 0.6rem;
-  border-radius: 2px;
-  font-size: 0.72rem;
-  color: var(--text-secondary);
-  background: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
-  cursor: pointer;
-  transition: border-color 0.2s ease, color 0.2s ease;
-}
-
-.wuji-copy-btn:hover { color: var(--accent-seal); border-color: var(--accent-seal); }
-.wuji-copy-btn.copied { color: var(--accent-jade); border-color: var(--accent-jade); }
-
-.wuji-code-pre {
-  margin: 0 !important;
-  padding: 1.1rem 1.2rem 1.1rem 0 !important;
-  overflow-x: auto;
-  font-family: var(--font-mono);
-  font-size: 0.855rem;
-  line-height: 1.72;
-  background: transparent !important;
-  counter-reset: wuji-line;
-}
-
-.wuji-code-pre code { display: block; min-width: max-content; }
-.wuji-code-pre code .line { display: inline-block; width: 100%; padding-right: 1rem; }
-.wuji-code-pre code .line::before {
-  counter-increment: wuji-line;
-  content: counter(wuji-line);
-  display: inline-block;
-  width: 2.6rem;
-  margin-right: 1rem;
-  text-align: right;
-  color: rgba(138, 132, 120, 0.45);
-  user-select: none;
-  font-size: 0.76rem;
-}
-
-.astro-code,
-.astro-code span { color: var(--shiki-light); }
-html.dark .astro-code,
-html.dark .astro-code span { color: var(--shiki-dark); }
-
-/* =========================================================
-   KaTeX Math Display
-   ========================================================= */
-.katex-display {
-  margin: 1.65rem 0 !important;
-  padding: 1.2rem 1.4rem;
-  overflow-x: auto;
-  overflow-y: hidden;
-  background: var(--bg-surface);
-  border-top: 1px solid var(--border-hairline);
-  border-bottom: 1px solid var(--border-hairline);
-  color: var(--text-primary);
-}
-
-.katex { font-size: 1.04em; color: var(--text-primary); }
-
-/* =========================================================
-   Callouts (古籍批注框)
-   ========================================================= */
-.wuji-callout {
-  margin: 1.7rem 0;
-  padding: 0.95rem 1.25rem;
-  border-radius: 2px;
-  border: 1px solid var(--border-hairline);
-  border-left-width: 2.5px;
-  background: var(--bg-surface);
-}
-
-.wuji-callout-title {
-  font-family: var(--font-serif);
-  font-size: 0.84rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  margin-bottom: 0.4rem;
-}
-
-.wuji-callout p { margin: 0.32rem 0 !important; font-size: 0.95rem; }
-
-.callout-note { border-left-color: var(--accent-jade); }
-.callout-note .wuji-callout-title { color: var(--accent-jade); }
-.callout-tip { border-left-color: var(--accent-jade); }
-.callout-tip .wuji-callout-title { color: var(--accent-jade); }
-.callout-important { border-left-color: var(--accent-seal); }
-.callout-important .wuji-callout-title { color: var(--accent-seal); }
-.callout-warning { border-left-color: var(--accent-amber); }
-.callout-warning .wuji-callout-title { color: var(--accent-amber); }
-.callout-caution { border-left-color: var(--accent-seal); }
-.callout-caution .wuji-callout-title { color: var(--accent-seal); }
-
-/* =========================================================
-   Cinema Video Player Card (素雅影画框)
-   ========================================================= */
-.wuji-video-card {
-  margin: 2rem 0;
-  border-radius: 3px;
-  overflow: hidden;
-  border: 1px solid var(--border-hairline);
-  background: var(--bg-surface);
-}
-
-.wuji-video-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.65rem 1rem;
-  border-bottom: 1px solid var(--border-hairline);
-  background: var(--bg-elevated);
-}
-
-.wuji-video-meta { display: flex; align-items: center; gap: 0.65rem; min-width: 0; }
-
-.wuji-video-badge {
-  flex-shrink: 0;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  padding: 0.16rem 0.45rem;
-  border-radius: 2px;
-  border: 1px solid var(--border-strong);
-  color: var(--text-secondary);
-}
-
-.wuji-video-badge-bili { color: var(--accent-seal); border-color: rgba(158, 42, 34, 0.35); }
-.wuji-video-badge-yt { color: var(--accent-seal); border-color: rgba(158, 42, 34, 0.35); }
-.wuji-video-badge-native { color: var(--accent-jade); border-color: rgba(70, 93, 94, 0.35); }
-
-.wuji-video-title {
-  font-family: var(--font-serif);
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.wuji-video-link {
-  flex-shrink: 0;
-  font-size: 0.74rem;
-  color: var(--text-muted) !important;
-  text-decoration: none !important;
-}
-
-.wuji-video-link:hover { color: var(--accent-seal) !important; }
-
-.wuji-video-frame {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #141311;
-}
-
-.wuji-video-frame iframe,
-.wuji-video-frame video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  object-fit: contain;
-}
-
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(138, 132, 120, 0.3); }
-::-webkit-scrollbar-thumb:hover { background: rgba(158, 42, 34, 0.45); }
-
 @keyframes stamp-pop {
-  0% { transform: scale(1.65) rotate(-10deg); opacity: 0; }
-  65% { transform: scale(0.96) rotate(-4deg); opacity: 1; }
-  100% { transform: scale(1) rotate(-5deg); opacity: 1; }
+  0% {
+    transform: scale(1.65) rotate(-10deg);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(0.96) rotate(-4deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(-5deg);
+    opacity: 1;
+  }
 }
 
-.animate-stamp-pop { animation: stamp-pop 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.animate-stamp-pop {
+  animation: stamp-pop 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.post-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+@media (max-width: 1020px) {
+  .post-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+@media (max-width: 680px) {
+  .post-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.post-grid.list-view {
+  grid-template-columns: 1fr;
+  gap: 18px;
+}

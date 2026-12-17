@@ -1,0 +1,335 @@
+@import "katex/dist/katex.min.css";
+/* =========================================================
+   Editorial Book Prose (.wuji-prose)
+   ========================================================= */
+.wuji-prose {
+  font-family: var(--font-sans);
+  font-size: 1.03rem;
+  line-height: 1.96;
+  color: var(--text-secondary);
+  letter-spacing: 0.015em;
+  word-break: break-word;
+}
+
+.wuji-prose > *:first-child { margin-top: 0; }
+
+.wuji-prose h2 {
+  font-family: var(--font-serif);
+  font-size: 1.52rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-primary);
+  margin-top: 3.1rem;
+  margin-bottom: 1.15rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--border-hairline);
+  scroll-margin-top: 5.5rem;
+  letter-spacing: 0.02em;
+}
+
+.wuji-prose h3 {
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--text-primary);
+  margin-top: 2.2rem;
+  margin-bottom: 0.8rem;
+  scroll-margin-top: 5.5rem;
+}
+
+.wuji-prose h4 {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 1.65rem;
+  margin-bottom: 0.55rem;
+  scroll-margin-top: 5.5rem;
+}
+
+.wuji-prose p { margin-top: 1.15rem; margin-bottom: 1.15rem; }
+.wuji-prose strong { color: var(--text-primary); font-weight: 600; }
+
+.wuji-prose a {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-seal);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color 0.2s ease;
+}
+
+.wuji-prose a:hover { color: var(--accent-seal); }
+
+.wuji-prose ul,
+.wuji-prose ol { margin: 1.15rem 0; padding-left: 1.5rem; }
+.wuji-prose ul { list-style-type: disc; }
+.wuji-prose ol { list-style-type: decimal; }
+.wuji-prose li { margin: 0.48rem 0; padding-left: 0.2rem; }
+.wuji-prose li::marker { color: var(--text-muted); }
+
+.wuji-prose blockquote {
+  margin: 1.8rem 0;
+  padding: 0.9rem 1.35rem;
+  border-left: 2px solid var(--accent-seal);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+}
+
+.wuji-prose blockquote p { margin: 0.35rem 0; }
+.wuji-prose hr { border: 0; height: 1px; margin: 2.6rem 0; background: var(--border-hairline); }
+
+.wuji-prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  padding: 0.14em 0.38em;
+  border-radius: 9px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-primary);
+}
+
+.wuji-prose img {
+  border-radius: 9px;
+  border: 1px solid var(--border-hairline);
+  margin: 1.8rem auto;
+  max-width: 100%;
+  height: auto;
+  cursor: zoom-in;
+}
+
+.wuji-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.8rem 0;
+  font-size: 0.92rem;
+  display: block;
+  overflow-x: auto;
+  border-top: 1.5px solid var(--text-primary);
+  border-bottom: 1.5px solid var(--text-primary);
+}
+
+.wuji-prose thead { background: transparent; }
+.wuji-prose th {
+  color: var(--text-primary);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  text-align: left;
+  padding: 0.78rem 1rem;
+  border-bottom: 1px solid var(--border-strong);
+  white-space: nowrap;
+}
+.wuji-prose td { padding: 0.72rem 1rem; border-bottom: 1px solid var(--border-hairline); color: var(--text-secondary); }
+.wuji-prose tbody tr:last-child td { border-bottom: none; }
+
+/* =========================================================
+   Shiki Dual-Theme Code Block (素雅刊刻代码框)
+   ========================================================= */
+.wuji-code-block {
+  margin: 1.75rem 0;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+}
+
+html.dark .wuji-code-block { background: #101d23; }
+
+.wuji-code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.9rem;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.wuji-code-dots { display: flex; align-items: center; gap: 0.4rem; }
+.wuji-code-dots .dot { display: none; }
+
+.wuji-code-lang {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.wuji-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: 2px;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.wuji-copy-btn:hover { color: var(--accent-seal); border-color: var(--accent-seal); }
+.wuji-copy-btn.copied { color: var(--accent-jade); border-color: var(--accent-jade); }
+
+.wuji-code-pre {
+  margin: 0 !important;
+  padding: 1.1rem 1.2rem 1.1rem 0 !important;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.855rem;
+  line-height: 1.72;
+  background: transparent !important;
+  counter-reset: wuji-line;
+}
+
+.wuji-code-pre code { display: block; min-width: max-content; }
+.wuji-code-pre code .line { display: inline-block; width: 100%; padding-right: 1rem; }
+.wuji-code-pre code .line::before {
+  counter-increment: wuji-line;
+  content: counter(wuji-line);
+  display: inline-block;
+  width: 2.6rem;
+  margin-right: 1rem;
+  text-align: right;
+  color: var(--text-muted);
+  user-select: none;
+  font-size: 0.76rem;
+}
+
+.wuji-code-pre,
+.wuji-code-pre span { color: var(--shiki-light); }
+html.dark .wuji-code-pre,
+html.dark .wuji-code-pre span { color: var(--shiki-dark); }
+
+/* =========================================================
+   KaTeX Math Display
+   ========================================================= */
+.katex-display {
+  margin: 1.65rem 0 !important;
+  padding: 1.2rem 1.4rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+  color: var(--text-primary);
+}
+
+.katex { font-size: 1.04em; color: var(--text-primary); }
+
+/* =========================================================
+   Callouts (古籍批注框)
+   ========================================================= */
+.wuji-callout {
+  margin: 1.7rem 0;
+  padding: 0.95rem 1.25rem;
+  border-radius: 2px;
+  border: 1px solid var(--border-hairline);
+  border-left-width: 2.5px;
+  background: var(--bg-surface);
+}
+
+.wuji-callout-title {
+  font-family: var(--font-serif);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.4rem;
+}
+
+.wuji-callout p { margin: 0.32rem 0 !important; font-size: 0.95rem; }
+
+.callout-note { border-left-color: var(--accent-jade); }
+.callout-note .wuji-callout-title { color: var(--accent-jade); }
+.callout-tip { border-left-color: var(--accent-jade); }
+.callout-tip .wuji-callout-title { color: var(--accent-jade); }
+.callout-important { border-left-color: var(--accent-seal); }
+.callout-important .wuji-callout-title { color: var(--accent-seal); }
+.callout-warning { border-left-color: var(--accent-amber); }
+.callout-warning .wuji-callout-title { color: var(--accent-amber); }
+.callout-caution { border-left-color: var(--accent-seal); }
+.callout-caution .wuji-callout-title { color: var(--accent-seal); }
+
+/* =========================================================
+   Cinema Video Player Card (素雅影画框)
+   ========================================================= */
+.wuji-video-card {
+  margin: 2rem 0;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+}
+
+.wuji-video-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--border-hairline);
+  background: var(--bg-elevated);
+}
+
+.wuji-video-meta { display: flex; align-items: center; gap: 0.65rem; min-width: 0; }
+
+.wuji-video-badge {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 0.16rem 0.45rem;
+  border-radius: 2px;
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
+}
+
+.wuji-video-badge-bili { color: var(--accent-seal); border-color: rgba(158, 42, 34, 0.35); }
+.wuji-video-badge-yt { color: var(--accent-seal); border-color: rgba(158, 42, 34, 0.35); }
+.wuji-video-badge-native { color: var(--accent-jade); border-color: rgba(70, 93, 94, 0.35); }
+
+.wuji-video-title {
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wuji-video-link {
+  flex-shrink: 0;
+  font-size: 0.74rem;
+  color: var(--text-muted) !important;
+  text-decoration: none !important;
+}
+
+.wuji-video-link:hover { color: var(--accent-seal) !important; }
+
+.wuji-video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #101d23;
+}
+
+.wuji-video-frame iframe,
+.wuji-video-frame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: contain;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(138, 132, 120, 0.3); }
+::-webkit-scrollbar-thumb:hover { background: rgba(158, 42, 34, 0.45); }

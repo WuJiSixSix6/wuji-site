@@ -13,8 +13,8 @@ const tocItems = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
   tocItems.length > 0 && (
     <aside class="wuji-toc" aria-label="文章目录">
       <!-- Desktop Sticky Editorial TOC -->
-      <div class="hidden xl:block sticky top-24 max-h-[calc(100vh-7.5rem)] overflow-y-auto pl-4 border-l border-[var(--border-hairline)]">
-        <div class="text-xs font-editorial tracking-[0.2em] text-[var(--text-muted)] mb-3">
+      <div class="hidden lg:block max-h-[calc(100vh-7.5rem)] overflow-y-auto pl-4 border-l border-[var(--border-hairline)]">
+        <div class="text-xl font-bold font-editorial tracking-widest mb-3">
           目录
         </div>
         <nav>
@@ -35,7 +35,7 @@ const tocItems = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
       </div>
 
       <!-- Mobile Collapsible TOC -->
-      <details class="xl:hidden mb-8 border border-[var(--border-hairline)] bg-[var(--bg-surface)] rounded-[3px] overflow-hidden group">
+      <details class="lg:hidden mb-8 border border-[var(--border-hairline)] bg-[var(--bg-surface)] rounded-lg overflow-hidden group">
         <summary class="flex items-center justify-between px-4 py-3 cursor-pointer select-none text-sm font-editorial text-[var(--text-primary)]">
           <span>目录（{tocItems.length} 节）</span>
           <span class="text-xs font-mono text-[var(--text-muted)] group-open:rotate-180 transition-transform">▼</span>

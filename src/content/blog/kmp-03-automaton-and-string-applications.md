@@ -11,6 +11,7 @@ tags:
   - 算法进阶
 featured: false
 pinned: false
+coverImage: pine
 coverTheme: obsidian-aurora
 ---
 

@@ -12,6 +12,7 @@ tags:
   - Qwen4-Max
 featured: true
 pinned: false
+coverImage: sphere
 coverTheme: crimson-ink
 ---
 

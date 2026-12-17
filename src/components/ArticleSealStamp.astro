@@ -6,7 +6,7 @@ const { slug } = Astro.props;
 ---
 
 <section
-  class="my-12 p-6 border border-[var(--border-hairline)] bg-[var(--bg-surface)] rounded-[3px]"
+  class="my-12 p-6 border border-[var(--border-hairline)] bg-[var(--bg-surface)] rounded-xl"
   data-seal-slug={slug}
   id="wuji-seal-colophon"
 >
@@ -19,7 +19,7 @@ const { slug } = Astro.props;
         </span>
       </div>
       <p class="text-xs text-[var(--text-muted)]">
-        若此篇有所启发，不妨择一印章留痕。
+        择一方印，记下此刻。印记仅保存在本机。
       </p>
     </div>
 
@@ -27,7 +27,7 @@ const { slug } = Astro.props;
       <button
         type="button"
         data-stamp-word="绝妙"
-        class="seal-trigger ink-magnetic inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] border border-[var(--accent-seal)]/45 text-xs text-[var(--accent-seal)] hover:bg-[var(--accent-seal)] hover:text-[#f6f1e7] transition-colors cursor-pointer"
+        class="seal-trigger inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] border border-[var(--accent-seal)]/45 text-xs text-[var(--accent-seal)] hover:bg-[var(--accent-seal)] hover:text-[#f6f1e7] transition-colors cursor-pointer"
       >
         <span class="font-calligraphy text-sm">绝妙</span>
         <span class="font-mono opacity-80" data-count-for="绝妙">0</span>
@@ -35,7 +35,7 @@ const { slug } = Astro.props;
       <button
         type="button"
         data-stamp-word="已阅"
-        class="seal-trigger ink-magnetic inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] border border-[var(--border-strong)] text-xs text-[var(--text-primary)] hover:border-[var(--accent-seal)] hover:text-[var(--accent-seal)] transition-colors cursor-pointer"
+        class="seal-trigger inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] border border-[var(--border-strong)] text-xs text-[var(--text-primary)] hover:border-[var(--accent-seal)] hover:text-[var(--accent-seal)] transition-colors cursor-pointer"
       >
         <span class="font-calligraphy text-sm">已阅</span>
         <span class="font-mono opacity-75" data-count-for="已阅">0</span>
@@ -43,7 +43,7 @@ const { slug } = Astro.props;
       <button
         type="button"
         data-stamp-word="清雅"
-        class="seal-trigger ink-magnetic inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] border border-[var(--border-hairline)] text-xs text-[var(--text-secondary)] hover:border-[var(--accent-jade)] hover:text-[var(--accent-jade)] transition-colors cursor-pointer"
+        class="seal-trigger inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] border border-[var(--border-hairline)] text-xs text-[var(--text-secondary)] hover:border-[var(--accent-jade)] hover:text-[var(--accent-jade)] transition-colors cursor-pointer"
       >
         <span class="font-calligraphy text-sm">清雅</span>
         <span class="font-mono opacity-75" data-count-for="清雅">0</span>
@@ -62,7 +62,8 @@ const { slug } = Astro.props;
   if (box) {
     const slug = box.dataset.sealSlug || 'default';
     const key = `wuji-seals-${slug}`;
-    const stored: Record<string, number> = JSON.parse(localStorage.getItem(key) || '{}');
+    let stored: Record<string, number> = {};
+    try { stored = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch {}
 
     function syncUI() {
       let hasAny = false;
@@ -78,7 +79,7 @@ const { slug } = Astro.props;
         marksWrap.classList.add('flex');
         const label = '<span class="text-xs text-[var(--text-muted)] mr-1">已印：</span>';
         const badges = Object.entries(stored)
-          .filter(([, c]) => c > 0)
+          .filter(([w, c]) => ['绝妙','已阅','清雅'].includes(w) && Number.isInteger(c) && c > 0)
           .map(
             ([w, c]) =>
               `<span class="wuji-seal px-2 py-1 text-xs animate-stamp-pop">${w}${c > 1 ? ` ×${c}` : ''}</span>`
@@ -91,22 +92,15 @@ const { slug } = Astro.props;
     syncUI();
 
     box.querySelectorAll<HTMLButtonElement>('.seal-trigger').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
+      btn.addEventListener('click', () => {
         const word = btn.dataset.stampWord || '无极';
         stored[word] = (stored[word] || 0) + 1;
-        localStorage.setItem(key, JSON.stringify(stored));
+        try { localStorage.setItem(key, JSON.stringify(stored)); } catch {}
         syncUI();
 
-        const rect = btn.getBoundingClientRect();
-        window.dispatchEvent(
-          new CustomEvent('wuji-stamp-effect', {
-            detail: {
-              x: e.clientX || rect.left + rect.width / 2,
-              y: e.clientY || rect.top + rect.height / 2,
-              text: word,
-            },
-          })
-        );
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          btn.animate([{transform:'scale(.88)'},{transform:'scale(1.1)'},{transform:'none'}],{duration:300});
+        }
       });
     });
   }

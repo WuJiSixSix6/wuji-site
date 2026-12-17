@@ -11,6 +11,7 @@ tags:
   - API 选型
 featured: false
 pinned: false
+coverImage: study
 coverTheme: azure-void
 ---
 

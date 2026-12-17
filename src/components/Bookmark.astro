@@ -1,0 +1,83 @@
+---
+import { Bookmark } from 'lucide-astro';
+interface Props {
+  slug: string;
+}
+---
+
+<button
+  data-save={Astro.props.slug}
+  type="button"
+  class="save"
+  aria-label="收藏文章"
+  title="收藏文章"
+  aria-pressed="false"
+>
+  <Bookmark size={17} stroke-width={1.8} />
+</button>
+<style>
+  .save {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    background: var(--bg-glass);
+    color: var(--text-secondary);
+    border-radius: 50%;
+    box-shadow: 0 1px 5px #0001;
+    transition: transform 0.25s;
+  }
+  .save:hover {
+    color: var(--accent-seal);
+    transform: translateY(-2px);
+  }
+  .save[aria-pressed='true'] {
+    color: var(--accent-seal);
+  }
+  .save[aria-pressed='true'] :global(svg) {
+    fill: currentColor;
+    animation: stamp-pop 0.4s;
+  }
+</style>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-save]');
+  const saved = new Set<string>();
+  function syncButtons() {
+    for (const btn of buttons) {
+      const on = saved.has(btn.dataset.save!);
+      btn.title = on ? '取消收藏' : '收藏文章';
+      btn.setAttribute('aria-label', btn.title);
+      btn.setAttribute('aria-pressed', String(on));
+    }
+    document.dispatchEvent(new Event('bookmarks-changed'));
+  }
+  function load() {
+    try {
+      const stored = JSON.parse(localStorage.getItem('wuji-saved') || '[]');
+      if (!Array.isArray(stored)) return;
+      saved.clear();
+      stored.forEach((id) => saved.add(id));
+      syncButtons();
+    } catch {}
+  }
+  load();
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) load();
+  });
+  window.addEventListener('storage', (e) => {
+    if (!e.key || e.key === 'wuji-saved') load();
+  });
+  for (const btn of buttons) {
+    btn.addEventListener('click', () => {
+      const slug = btn.dataset.save!;
+      if (saved.has(slug)) saved.delete(slug);
+      else saved.add(slug);
+      try {
+        localStorage.setItem('wuji-saved', JSON.stringify([...saved]));
+      } catch {}
+      syncButtons();
+    });
+  }
+</script>

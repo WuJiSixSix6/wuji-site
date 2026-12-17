@@ -125,3 +125,10 @@ export function getTotalStats(posts: BlogPost[]) {
     tagCount: tags.length,
   };
 }
+
+// Give each featured series a place on the first row before repeating a topic.
+export function getFeaturedPosts(posts: BlogPost[]) {
+  const selected = posts.filter(p => p.data.pinned || p.data.featured);
+  const series = selected.filter((p, i) => selected.findIndex(q => q.data.category === p.data.category) === i);
+  return [...new Set([...series, ...selected, ...posts])].slice(0, 3);
+}

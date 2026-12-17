@@ -12,6 +12,7 @@ tags:
   - 工程架构
 featured: false
 pinned: false
+coverImage: wall
 coverTheme: jade-nebula
 ---
 

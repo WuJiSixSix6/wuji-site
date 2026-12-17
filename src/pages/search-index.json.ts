@@ -12,8 +12,7 @@ export const GET: APIRoute = async () => {
       .replace(/::(bilibili|youtube|video)\[[^\]]*\](?:\{[^}]*\})?/gi, ' ')
       .replace(/[#>*_`~\[\]()]/g, ' ')
       .replace(/\s+/g, ' ')
-      .trim()
-      .slice(0, 1200);
+      .trim();
 
     return {
       slug: post.id,

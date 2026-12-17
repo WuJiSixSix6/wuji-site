@@ -1,4 +1,8 @@
 ---
+import '../../styles/article.css';
+import { coverUrl } from '../../utils/cover';
+import Heading from '../../components/Heading.astro';
+import Bookmark from '../../components/Bookmark.astro';
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TableOfContents from '../../components/TableOfContents.astro';
@@ -6,12 +10,7 @@ import ReadingProgress from '../../components/ReadingProgress.astro';
 import PostCard from '../../components/PostCard.astro';
 import ArticleSealStamp from '../../components/ArticleSealStamp.astro';
 import { SITE } from '../../data/site';
-import {
-  getChronologicalPosts,
-  computePostMeta,
-  formatDateCN,
-  getRelatedPosts,
-} from '../../utils/blog';
+import { getChronologicalPosts, computePostMeta, formatDateCN, getRelatedPosts } from '../../utils/blog';
 
 export async function getStaticPaths() {
   const posts = await getChronologicalPosts();
@@ -27,7 +26,11 @@ export async function getStaticPaths() {
 }
 
 const { post, prevPost, nextPost, allPosts } = Astro.props;
-const { Content, headings } = await render(post);
+const { Content, headings: rawHeadings, remarkPluginFrontmatter } = await render(post);
+const headings = rawHeadings.map((heading, i) => ({
+  ...heading,
+  text: remarkPluginFrontmatter.tocLabels?.[i] ?? heading.text,
+}));
 const { wordCount, readingMinutes } = computePostMeta(post.body);
 const relatedPosts = getRelatedPosts(post, allPosts, 2);
 ---
@@ -35,12 +38,19 @@ const relatedPosts = getRelatedPosts(post, allPosts, 2);
 <BaseLayout title={post.data.title} description={post.data.summary} ogType="article">
   <ReadingProgress />
 
-  <article class="max-w-5xl mx-auto px-5 sm:px-8 pt-6 pb-20">
+  <article class="reader shell pt-6 pb-20">
     <!-- Breadcrumb -->
-    <nav aria-label="面包屑导航" class="flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)] mb-8">
-      <a href="/" class="hover:text-[var(--text-primary)] transition-colors">首页</a>
+    <nav
+      aria-label="面包屑导航"
+      class="flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)] mb-8"
+    >
+      <a href="/" class="hover:text-[var(--text-primary)] transition-colors">
+        首页
+      </a>
       <span>/</span>
-      <a href="/blog/" class="hover:text-[var(--text-primary)] transition-colors">文集</a>
+      <a href="/blog/" class="hover:text-[var(--text-primary)] transition-colors">
+        文集
+      </a>
       <span>/</span>
       <a
         href={`/categories/${encodeURIComponent(post.data.category)}/`}
@@ -50,83 +60,43 @@ const relatedPosts = getRelatedPosts(post, allPosts, 2);
       </a>
     </nav>
 
-    <!-- Editorial Title Plate (书卷扉页，克制留白) -->
-    <header class="pb-9 border-b border-[var(--border-strong)]">
-      <div class="flex flex-wrap items-center gap-3 text-xs text-[var(--text-muted)] mb-5">
-        <a
-          href={`/categories/${encodeURIComponent(post.data.category)}/`}
-          class="text-[var(--text-secondary)] hover:text-[var(--accent-seal)] transition-colors"
-        >
-          「{post.data.category}」
-        </a>
-        {post.data.pinned && (
-          <span class="wuji-seal px-1.5 py-0.5 text-[10px]">卷首</span>
-        )}
-        <span>·</span>
-        <span class="font-mono">{formatDateCN(post.data.pubDate)}</span>
-        {post.data.updatedDate && (
-          <>
-            <span>·</span>
-            <span class="font-mono">修订于 {formatDateCN(post.data.updatedDate)}</span>
-          </>
+    <header class="reader-header">
+      <div>
+        <div class="flex flex-wrap items-center gap-3 text-sm text-[var(--text-muted)] mb-4">
+          {post.data.pinned && <span class="wuji-seal px-1.5 py-1 text-xs">卷首</span>}
+          <time>{formatDateCN(post.data.pubDate)}</time>
+          {post.data.updatedDate && <span>修订于 {formatDateCN(post.data.updatedDate)}</span>}
+        </div>
+        <h1>{post.data.title}</h1>
+        {post.data.subtitle && (
+          <p class="mt-4 text-base text-[var(--text-secondary)] leading-relaxed font-editorial">
+            {post.data.subtitle}
+          </p>
         )}
       </div>
-
-      <h1
-        class="text-3xl sm:text-4xl lg:text-[2.65rem] font-bold text-[var(--text-primary)] leading-[1.28] tracking-tight font-editorial max-w-4xl"
-      >
-        {post.data.title}
-      </h1>
-
-      {post.data.subtitle && (
-        <p class="mt-4 text-base sm:text-lg text-[var(--text-muted)] leading-relaxed font-editorial max-w-3xl">
-          {post.data.subtitle}
-        </p>
-      )}
-
-      <div class="mt-7 flex flex-wrap items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
-        <div class="flex flex-wrap items-center gap-4 font-mono">
-          <span class="text-[var(--text-secondary)] font-sans">{SITE.author}</span>
-          <span>约 {wordCount.toLocaleString()} 字</span>
-          <span>预计 {readingMinutes} 分钟</span>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-3">
+      <img class="frontispiece" src={coverUrl(post.data.coverImage)} alt="" width="555" height="274" />
+      <div class="meta">
+        <span>{SITE.author}</span>
+        <span>约 {wordCount.toLocaleString()} 字</span>
+        <span>预计 {readingMinutes} 分钟</span>
+        <nav class="flex flex-wrap gap-3" aria-label="文章标签">
           {post.data.tags.map((tag) => (
-            <a
-              href={`/tags/${encodeURIComponent(tag)}/`}
-              class="font-mono text-[11px] text-[var(--text-muted)] hover:text-[var(--accent-seal)] transition-colors"
-            >
-              #{tag}
-            </a>
+            <a href={`/tags/${encodeURIComponent(tag)}/`}>#{tag}</a>
           ))}
-          <button
-            id="copy-article-link-btn"
-            type="button"
-            class="pl-3 border-l border-[var(--border-hairline)] text-[11px] text-[var(--text-muted)] hover:text-[var(--accent-seal)] transition-colors cursor-pointer"
-          >
-            复制链接
-          </button>
-        </div>
+        </nav>
+        <button id="copy-article-link-btn" type="button">
+          复制链接
+        </button>
+        <Bookmark slug={post.id} />
       </div>
     </header>
 
-    <!-- Main 2-column reading layout -->
-    <div class="mt-10 grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_240px] gap-12 items-start">
+    <div class="reading-layout">
+      <TableOfContents headings={headings} />
       <div class="min-w-0">
-        <!-- Mobile / Tablet TOC -->
-        <div class="xl:hidden">
-          <TableOfContents headings={headings} />
-        </div>
-
         <!-- Executive Summary Box (提要) -->
-        <section
-          aria-label="文章摘要"
-          class="mb-10 pl-5 py-1 border-l-2 border-[var(--accent-seal)]"
-        >
-          <p class="text-xs font-editorial tracking-[0.2em] text-[var(--accent-seal)] mb-2">
-            提要
-          </p>
+        <section aria-label="文章摘要" class="mb-10 pl-5 py-1 border-l-2 border-[var(--accent-seal)]">
+          <p class="text-xs font-editorial tracking-[0.2em] text-[var(--accent-seal)] mb-2">提要</p>
           <p class="text-[15px] text-[var(--text-secondary)] leading-[1.88] font-editorial">
             {post.data.summary}
           </p>
@@ -148,13 +118,16 @@ const relatedPosts = getRelatedPosts(post, allPosts, 2);
               <div class="text-sm font-bold text-[var(--text-primary)] font-editorial">
                 {SITE.author}
               </div>
-              <p class="text-xs text-[var(--text-muted)] mt-0.5">
-                {SITE.tagline} 感谢阅览。
-              </p>
+              <p class="text-xs text-[var(--text-muted)] mt-0.5">{SITE.tagline} 感谢阅览。</p>
             </div>
           </div>
           <div class="flex items-center gap-5 text-xs text-[var(--text-muted)]">
-            <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--text-primary)] transition-colors">
+            <a
+              href={SITE.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-[var(--text-primary)] transition-colors"
+            >
               GitHub ↗
             </a>
             <a href="/rss.xml" class="hover:text-[var(--accent-seal)] transition-colors">
@@ -166,10 +139,7 @@ const relatedPosts = getRelatedPosts(post, allPosts, 2);
         <!-- Prev / Next Navigation -->
         <nav aria-label="上下篇导航" class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
           {prevPost ? (
-            <a
-              href={`/blog/${prevPost.id}/`}
-              class="group block py-3"
-            >
+            <a href={`/blog/${prevPost.id}/`} class="group block py-3">
               <span class="text-xs text-[var(--text-muted)]">← 上一篇</span>
               <span class="mt-1.5 block text-sm sm:text-base font-bold font-editorial text-[var(--text-primary)] group-hover:text-[var(--accent-seal)] transition-colors line-clamp-2">
                 {prevPost.data.title}
@@ -180,10 +150,7 @@ const relatedPosts = getRelatedPosts(post, allPosts, 2);
           )}
 
           {nextPost && (
-            <a
-              href={`/blog/${nextPost.id}/`}
-              class="group block py-3 sm:text-right"
-            >
+            <a href={`/blog/${nextPost.id}/`} class="group block py-3 sm:text-right">
               <span class="text-xs text-[var(--text-muted)]">下一篇 →</span>
               <span class="mt-1.5 block text-sm sm:text-base font-bold font-editorial text-[var(--text-primary)] group-hover:text-[var(--accent-seal)] transition-colors line-clamp-2">
                 {nextPost.data.title}
@@ -192,45 +159,158 @@ const relatedPosts = getRelatedPosts(post, allPosts, 2);
           )}
         </nav>
       </div>
-
-      <!-- Right: Sticky Desktop TOC -->
-      <div class="hidden xl:block">
-        <TableOfContents headings={headings} />
-      </div>
     </div>
 
     <!-- Related Articles -->
-    {
-      relatedPosts.length > 0 && (
-        <section class="mt-16 pt-10 border-t border-[var(--border-hairline)]">
-          <div class="flex items-baseline justify-between mb-6">
-            <h2 class="text-sm font-editorial tracking-[0.2em] text-[var(--text-muted)]">
-              延伸阅读
-            </h2>
-            <a href="/blog/" class="text-xs text-[var(--text-muted)] hover:text-[var(--accent-seal)]">
-              全部文章 →
-            </a>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {relatedPosts.map((rp) => <PostCard post={rp} compact />)}
-          </div>
-        </section>
-      )
-    }
+    {relatedPosts.length > 0 && (
+      <section class="mt-16 pt-10 border-t border-[var(--border-hairline)]">
+        <Heading text="延伸阅读" mark="阅">
+          <a href="/blog/" class="text-sm text-[var(--accent-jade)]">
+            全部文章 →
+          </a>
+        </Heading>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {relatedPosts.map((rp) => (
+            <PostCard post={rp} compact />
+          ))}
+        </div>
+      </section>
+    )}
   </article>
+  <dialog id="lightbox" aria-label="图片预览">
+    <img alt="" />
+  </dialog>
 </BaseLayout>
 
-<script>
-  const shareBtn = document.getElementById('copy-article-link-btn');
-  shareBtn?.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      shareBtn.textContent = '已复制 ✓';
-      setTimeout(() => {
-        shareBtn.textContent = '复制链接';
-      }, 1800);
-    } catch {
-      // ignore
+<style>
+  .reader {
+    max-width: 1080px;
+  }
+  .reader-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 29%;
+    align-items: center;
+    column-gap: 5%;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--border-strong);
+  }
+  h1 {
+    font: 700 clamp(28px, 3vw, 41px)/1.4 var(--font-serif);
+    text-wrap: pretty;
+  }
+  .frontispiece {
+    width: 100%;
+    height: 100%;
+    max-height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 1/-1;
+    align-items: center;
+    gap: 12px 17px;
+    margin-top: 25px;
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+  .meta nav {
+    margin-left: auto;
+  }
+  .meta button,
+  .meta a:hover {
+    color: var(--accent-jade);
+  }
+  .reading-layout {
+    display: grid;
+    gap: 5%;
+    grid-template-columns: minmax(0, 1fr) 24%;
+    margin-top: 38px;
+  }
+  .reading-layout :global(.wuji-toc) {
+    order: 1;
+    align-self: start;
+    position: sticky;
+    top: 105px;
+  }
+  dialog {
+    margin: auto;
+    background: transparent;
+    max-width: 94vw;
+    cursor: zoom-out;
+  }
+  dialog::backdrop {
+    background: #010a10ce;
+  }
+  dialog img {
+    max-height: 88vh;
+  }
+  @media (max-width: 1023px) {
+    .reading-layout {
+      display: block;
     }
+    .reading-layout :global(.wuji-toc) {
+      position: static;
+    }
+    .meta nav {
+      order: 1;
+      width: 100%;
+    }
+    .meta button {
+      margin-left: auto;
+    }
+  }
+  @media (max-width: 720px) {
+    .reader-header {
+      display: block;
+    }
+    .frontispiece {
+      display: none;
+    }
+    .meta {
+      font-size: 12px;
+      gap: 10px;
+    }
+    .meta nav {
+      width: auto;
+      margin: 0;
+      order: 0;
+    }
+  }
+</style>
+<script>
+  async function copyText(label: HTMLElement, text: string) {
+    const previous = label.textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+      label.textContent = '已复制 ✓';
+    } catch {
+      label.textContent = '请手动复制';
+    }
+    setTimeout(() => (label.textContent = previous), 1800);
+  }
+  const share = document.getElementById('copy-article-link-btn')!;
+  share.addEventListener('click', () => copyText(share, location.href));
+  document.querySelectorAll<HTMLElement>('.wuji-code-block').forEach((block) => {
+    const label = block.querySelector<HTMLElement>('.wuji-copy-label')!;
+    block.querySelector('button')?.addEventListener('click', () => {
+      const lines = Array.from(block.querySelectorAll('.line')).map((line) => line.textContent);
+      copyText(
+        label,
+        lines.length ? lines.join('\n') : block.querySelector('pre code')?.textContent || '',
+      );
+    });
   });
+  const lightbox = document.querySelector<HTMLDialogElement>('#lightbox')!;
+  document.querySelectorAll<HTMLImageElement>('.wuji-prose img').forEach((img) => {
+    img.addEventListener('click', () => {
+      const enlarged = lightbox.querySelector('img')!;
+      enlarged.src = img.currentSrc;
+      enlarged.alt = img.alt;
+      lightbox.showModal();
+    });
+  });
+  lightbox.addEventListener('click', () => lightbox.close());
 </script>

@@ -1,209 +1,262 @@
 ---
+import { Menu, Moon, Search, Sun, X } from 'lucide-astro';
 import { NAV_LINKS, SITE } from '../data/site';
+import WuJiLogo from './WuJiLogo.astro';
 
-const pathname = Astro.url.pathname;
-
-function isActive(href: string) {
-  if (href === '/') return pathname === '/';
-  const base = href.endsWith('/') ? href : href + '/';
-  return pathname === base || pathname === href.replace(/\/$/, '') || pathname.startsWith(base);
-}
+const path = Astro.url.pathname;
 ---
 
-<header
-  id="wuji-navbar"
-  class="fixed top-0 inset-x-0 z-40 wuji-glass border-b border-[var(--border-hairline)]"
->
-  <nav
-    aria-label="主导航"
-    class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between"
-  >
-    <!-- Brand: Quiet Songti Name + Single Antique Square Seal -->
-    <a
-      href="/"
-      class="group flex items-center gap-2.5 focus:outline-none"
-      aria-label="无极 WuJi 首页"
-    >
-      <span
-        class="text-xl font-bold tracking-[0.18em] text-[var(--text-primary)] font-editorial"
-      >
-        {SITE.name}
-      </span>
-      <span class="wuji-seal w-5 h-5 text-[11px] group-hover:rotate-6 transition-transform">
-        印
-      </span>
-      <span class="hidden sm:inline text-[11px] font-mono tracking-[0.22em] text-[var(--text-muted)] pl-1 border-l border-[var(--border-hairline)]">
-        {SITE.enName}
-      </span>
-    </a>
-
-    <!-- Desktop Editorial Text Links -->
-    <div class="hidden md:flex items-center gap-7">
-      {
-        NAV_LINKS.map((link) => {
-          const active = isActive(link.href);
-          return (
-            <a
-              href={link.href}
-              class:list={[
-                'relative py-1 text-[14px] tracking-[0.08em] transition-colors',
-                active
-                  ? 'text-[var(--text-primary)] font-medium'
-                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]',
-              ]}
-            >
-              {link.label}
-              {active && (
-                <span class="absolute left-0 right-0 -bottom-[21px] h-[2px] bg-[var(--accent-seal)]" />
-              )}
-            </a>
-          );
-        })
-      }
+<header id="wuji-navbar">
+  <nav class="shell" aria-label="主导航">
+    <WuJiLogo />
+    <div id="nav-links">
+      {NAV_LINKS.map(({ label, href }) => (
+        <a
+          href={href}
+          aria-current={(href === '/' ? path === href : path.startsWith(href)) ? 'page' : undefined}
+        >
+          {label}
+        </a>
+      ))}
     </div>
-
-    <!-- Quiet Utility Controls -->
-    <div class="flex items-center gap-4 text-[13px]">
+    <div class="utilities">
       <button
         id="open-search-btn"
+        class="icon-btn"
         type="button"
-        class="flex items-center gap-1.5 text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
-        aria-label="搜索文章 (⌘K)"
+        aria-label="搜索文章 (⌘K / Ctrl+K)"
+        title="搜索文章"
       >
-        <span>寻文</span>
-        <kbd class="hidden lg:inline text-[10px] font-mono px-1.5 py-0.5 border border-[var(--border-hairline)] rounded-[2px] text-[var(--text-muted)]">
-          ⌘K
-        </kbd>
+        <Search size={20} />
+        <kbd>⌘ K</kbd>
       </button>
-
-      <span class="h-3 w-[1px] bg-[var(--border-hairline)]" aria-hidden="true"></span>
-
-      <button
-        id="nav-sky-btn"
-        type="button"
-        class="text-[var(--text-muted)] hover:text-[var(--accent-seal)] transition-colors cursor-pointer"
-        aria-label="切换四时天轨景致"
-        title="点击切换预览春晨、夏夜、秋暮、冬望与实时天时"
+      <span class="divider"></span>
+      <a
+        class="icon-btn"
+        href={SITE.githubUrl}
+        aria-label="GitHub"
+        title="GitHub"
+        target="_blank"
+        rel="noopener noreferrer"
       >
-        四时
-      </button>
-
-      <button
-        id="ink-fx-toggle-btn"
-        type="button"
-        class="flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--accent-seal)] transition-colors cursor-pointer"
-        aria-label="开关水墨互动特效"
-        title="开关水墨笔迹与墨晕特效"
-      >
-        <span id="ink-fx-dot" class="w-1.5 h-1.5 rounded-full bg-[var(--accent-seal)]"></span>
-        <span>墨韵</span>
-      </button>
-
+        <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+          <path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.35.73-4.05-1.43-4.05-1.43-.55-1.4-1.34-1.77-1.34-1.77-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.77.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.4 11.4 0 0 1 6.02 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.82 1.1.82 2.23v3.3c0 .33.22.71.82.59A12 12 0 0 0 12 .3Z" />
+        </svg>
+      </a>
       <button
         id="theme-toggle-btn"
+        class="icon-btn"
         type="button"
-        class="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
-        aria-label="切换宣纸/墨夜主题"
-        title="切换宣纸 / 墨夜"
+        aria-label="切换深色模式"
+        title="切换明暗主题"
       >
-        <span id="theme-label">墨夜</span>
+        <Moon size={21} class="moon" />
+        <Sun size={22} class="sun" />
       </button>
-
-      <!-- Mobile Menu Button -->
       <button
         id="mobile-menu-btn"
+        class="icon-btn"
         type="button"
-        class="md:hidden text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer pl-1"
-        aria-label="打开菜单"
+        aria-label="导航菜单"
+        aria-controls="nav-links"
         aria-expanded="false"
       >
-        <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <path d="M4 7h16M4 12h16M4 17h16" />
-        </svg>
+        <Menu size={22} class="open" />
+        <X size={22} class="close" />
       </button>
     </div>
   </nav>
-
-  <!-- Mobile Dropdown -->
-  <div
-    id="mobile-menu"
-    class="hidden md:hidden border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] px-5 py-4"
-  >
-    <div class="grid grid-cols-3 gap-2">
-      {
-        NAV_LINKS.map((link) => {
-          const active = isActive(link.href);
-          return (
-            <a
-              href={link.href}
-              class:list={[
-                'py-2 text-center text-sm border rounded-[2px] transition-colors',
-                active
-                  ? 'border-[var(--accent-seal)] text-[var(--accent-seal)] bg-[var(--accent-seal-soft)]'
-                  : 'border-[var(--border-hairline)] text-[var(--text-secondary)]',
-              ]}
-            >
-              {link.label}
-            </a>
-          );
-        })
-      }
-    </div>
-  </div>
 </header>
-
+<style>
+  header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 40;
+    background: var(--bg-glass);
+    transition:
+      background 0.22s,
+      box-shadow 0.22s;
+  }
+  :global(.landscape) header:not(.scrolled, .expanded) {
+    background: transparent;
+  }
+  .scrolled,
+  .expanded {
+    box-shadow:
+      0 1px 0 var(--border-hairline),
+      0 6px 26px #123e5110;
+    backdrop-filter: blur(18px);
+  }
+  nav {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    height: 76px;
+  }
+  #nav-links {
+    display: flex;
+    gap: clamp(24px, 2.65vw, 43px);
+    height: 100%;
+  }
+  #nav-links a {
+    display: flex;
+    align-items: center;
+    position: relative;
+    font: 600 16px/1.5 var(--font-serif);
+    letter-spacing: 0.08em;
+    transition: color 0.2s;
+  }
+  #nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 17px;
+    left: 1%;
+    right: 1%;
+    height: 4px;
+    clip-path: polygon(0 56%, 38% 12%, 76% 16%, 100% 50%, 76% 70%, 8% 94%);
+    background: currentColor;
+    border-radius: 9px;
+    transform: scaleX(0);
+    transition: transform 0.3s var(--ease-out);
+  }
+  #nav-links a:is(:hover, [aria-current]) {
+    color: var(--accent-seal);
+    font-weight: 650;
+  }
+  #nav-links a:is(:hover, [aria-current])::after {
+    transform: scaleX(1);
+  }
+  .utilities {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: -9px;
+  }
+  kbd {
+    margin-left: 9px;
+    font: 500 12px/20px var(--font-sans);
+    padding: 0 6px;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--bg-surface) 50%, transparent);
+  }
+  #open-search-btn {
+    padding-inline: 9px;
+    width: auto;
+  }
+  .divider {
+    height: 20px;
+    width: 1px;
+    background: var(--border-strong);
+    margin-inline: 4px;
+  }
+  #mobile-menu-btn,
+  .utilities :global(.sun),
+  .utilities :global(.close),
+  :global(.dark) .utilities :global(.moon),
+  .expanded .utilities :global(.open) {
+    display: none;
+  }
+  .expanded .utilities :global(.close),
+  :global(.dark) .utilities :global(.sun) {
+    display: block;
+  }
+  #theme-toggle-btn:hover :global(svg) {
+    transform: rotate(-24deg);
+  }
+  #theme-toggle-btn :global(svg) {
+    transition: transform 0.35s;
+  }
+  @media (max-width: 960px) {
+    kbd,
+    .divider {
+      display: none;
+    }
+    .utilities {
+      gap: 0;
+    }
+  }
+  @media (max-width: 800px) {
+    nav {
+      height: 64px;
+      grid-template-columns: 1fr auto;
+    }
+    #mobile-menu-btn {
+      display: inline-flex;
+    }
+    #nav-links {
+      display: none;
+      position: absolute;
+      height: auto;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--bg-surface);
+      padding: 10px 5vw 20px;
+      box-shadow: 0 18px 20px #082c4015;
+      gap: 6px;
+      border-radius: 0 0 18px 18px;
+    }
+    .expanded #nav-links {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      animation: rise 0.25s var(--ease-out);
+    }
+    #nav-links a {
+      justify-content: center;
+      padding: 12px 0;
+      font-size: 14px;
+      border-radius: 11px;
+    }
+    #nav-links a::after {
+      display: none;
+    }
+    #nav-links a:is(:hover, [aria-current]) {
+      background: var(--accent-seal-soft);
+    }
+  }
+</style>
 <script>
-  const themeBtn = document.getElementById('theme-toggle-btn');
-  const themeLabel = document.getElementById('theme-label');
-  const fxBtn = document.getElementById('ink-fx-toggle-btn');
-  const fxDot = document.getElementById('ink-fx-dot');
-  const mobileBtn = document.getElementById('mobile-menu-btn');
-  const mobileMenu = document.getElementById('mobile-menu');
+  const header = document.querySelector<HTMLElement>('#wuji-navbar')!;
+  const menu = document.querySelector<HTMLButtonElement>('#mobile-menu-btn')!;
+  const theme = document.querySelector<HTMLButtonElement>('#theme-toggle-btn')!;
+  const root = document.documentElement;
+  const updateHeader = () => header.classList.toggle('scrolled', scrollY > 15);
+  updateHeader();
+  window.addEventListener('scroll', updateHeader, { passive: true });
 
-  function syncThemeUI() {
-    const isDark = document.documentElement.classList.contains('dark');
-    if (themeLabel) themeLabel.textContent = isDark ? '宣纸' : '墨夜';
+  function showMenu(open: boolean) {
+    header.classList.toggle('expanded', open);
+    menu.setAttribute('aria-expanded', String(open));
   }
-
-  function syncInkFxUI() {
-    const enabled = localStorage.getItem('wuji-ink-fx') !== 'off';
-    if (fxBtn && fxDot) {
-      fxBtn.classList.toggle('opacity-45', !enabled);
-      fxDot.classList.toggle('opacity-20', !enabled);
-    }
-  }
-
-  syncThemeUI();
-  syncInkFxUI();
-
-  function toggleTheme() {
-    const isDark = document.documentElement.classList.toggle('dark');
-    localStorage.setItem('wuji-ink-theme', isDark ? 'dark' : 'light');
-    syncThemeUI();
-    window.dispatchEvent(new CustomEvent('wuji-theme-change', { detail: { theme: isDark ? 'dark' : 'light' } }));
-    window.dispatchEvent(new CustomEvent('wuji-ink-splash', { detail: { isRed: false, big: true } }));
-  }
-
-  themeBtn?.addEventListener('click', toggleTheme);
-  window.addEventListener('wuji-request-theme-toggle', toggleTheme);
-
-  document.getElementById('nav-sky-btn')?.addEventListener('click', () => {
-    window.dispatchEvent(new CustomEvent('wuji-cycle-sky'));
+  menu.addEventListener('click', () => showMenu(!header.classList.contains('expanded')));
+  document.addEventListener('click', (e) => {
+    if (header.classList.contains('expanded') && !menu.contains(e.target as Node)) showMenu(false);
   });
-
-  fxBtn?.addEventListener('click', () => {
-    const currentlyEnabled = localStorage.getItem('wuji-ink-fx') !== 'off';
-    const next = !currentlyEnabled;
-    localStorage.setItem('wuji-ink-fx', next ? 'on' : 'off');
-    syncInkFxUI();
-    window.dispatchEvent(new CustomEvent('wuji-ink-toggle', { detail: { enabled: next } }));
-    if (next) {
-      window.dispatchEvent(new CustomEvent('wuji-ink-splash', { detail: { isRed: true, big: false } }));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && header.classList.contains('expanded')) {
+      showMenu(false);
+      menu.focus();
     }
   });
 
-  mobileBtn?.addEventListener('click', () => {
-    const isHidden = mobileMenu?.classList.toggle('hidden');
-    mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+  theme.setAttribute('aria-pressed', String(root.classList.contains('dark')));
+  theme.addEventListener('click', () => {
+    const toggle = () => {
+      const dark = root.classList.toggle('dark');
+      theme.setAttribute('aria-pressed', String(dark));
+      try {
+        localStorage.setItem('wuji-ink-theme', dark ? 'dark' : 'light');
+      } catch {}
+    };
+    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const bounds = theme.getBoundingClientRect();
+      root.style.setProperty(
+        '--origin',
+        `${bounds.x + bounds.width / 2}px ${bounds.y + bounds.height / 2}px`,
+      );
+      document.startViewTransition(toggle);
+    } else toggle();
   });
 </script>

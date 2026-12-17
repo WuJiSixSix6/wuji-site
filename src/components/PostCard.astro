@@ -1,91 +1,211 @@
 ---
-import type { BlogPost } from '../utils/blog';
-import { computePostMeta, formatDate } from '../utils/blog';
-
+import { CalendarDays, Clock3 } from 'lucide-astro';
+import { computePostMeta, formatDate, type BlogPost } from '../utils/blog';
+import { coverUrl } from '../utils/cover';
+import Bookmark from './Bookmark.astro';
 interface Props {
   post: BlogPost;
   compact?: boolean;
 }
-
 const { post, compact = false } = Astro.props;
-const { wordCount, readingMinutes } = computePostMeta(post.body);
-const dateDots = formatDate(post.data.pubDate).replace(/-/g, '.');
+const { title, summary, category, tags, pubDate, coverImage } = post.data;
+const cover = coverUrl(coverImage);
+const { readingMinutes } = computePostMeta(post.body);
+const date = formatDate(pubDate);
 ---
 
 <article
-  class="wuji-card wuji-card-interactive ink-reveal group flex flex-col justify-between p-6 sm:p-7 h-full"
-  data-category={post.data.category}
-  data-tags={post.data.tags.join(',')}
-  data-title={post.data.title.toLowerCase()}
-  data-summary={post.data.summary.toLowerCase()}
-  data-date={post.data.pubDate.valueOf()}
+  class="post wuji-card"
+  data-category={category}
+  data-tags={tags.join(',')}
+  data-date={pubDate.valueOf()}
   data-reading={readingMinutes}
 >
-  <div>
-    <!-- Top Editorial Metadata Line -->
-    <div class="flex items-center justify-between gap-3 text-xs text-[var(--text-muted)] mb-4">
-      <div class="flex items-center gap-2">
-        <a
-          href={`/categories/${encodeURIComponent(post.data.category)}/`}
-          class="text-[var(--text-secondary)] hover:text-[var(--accent-seal)] transition-colors"
-        >
-          「{post.data.category}」
-        </a>
-        {post.data.pinned && (
-          <span class="wuji-seal px-1.5 py-0.5 text-[10px]">置顶</span>
-        )}
-      </div>
-      <time class="font-mono text-[11px] tracking-wider">{dateDots}</time>
-    </div>
-
-    <!-- Songti Editorial Headline -->
-    <h3
-      class="text-lg sm:text-[1.22rem] font-bold leading-snug text-[var(--text-primary)] group-hover:text-[var(--accent-seal)] transition-colors line-clamp-2 font-editorial"
-    >
-      <a href={`/blog/${post.id}/`} class="focus:outline-none">
-        {post.data.title}
+  <div class="picture">
+    <img src={cover} width="555" height="274" alt="" loading="lazy" decoding="async" />
+  </div>
+  <a class="category" href={`/categories/${encodeURIComponent(category)}/`}>
+    {category}
+  </a>
+  <Bookmark slug={post.id} />
+  <div class="body">
+    <h3>
+      <a data-post-link href={`/blog/${post.id}/`}>
+        {title}
       </a>
     </h3>
-
-    <!-- Summary -->
-    <p
-      class:list={[
-        'mt-3 text-[14px] text-[var(--text-secondary)] leading-[1.82]',
-        compact ? 'line-clamp-2' : 'line-clamp-3',
-      ]}
-    >
-      {post.data.summary}
-    </p>
-  </div>
-
-  <!-- Quiet Footer Rule -->
-  <div class="mt-6 pt-4 border-t border-[var(--border-hairline)] flex items-center justify-between gap-3 text-xs">
-    <div class="flex items-center gap-2.5 text-[11px] font-mono text-[var(--text-muted)] min-w-0 truncate">
-      <span>{readingMinutes} 分钟</span>
-      {!compact && (
-        <>
-          <span>·</span>
-          <span>{wordCount.toLocaleString()} 字</span>
-        </>
-      )}
-      {!compact && post.data.tags[0] && (
-        <>
-          <span class="hidden sm:inline">·</span>
-          <a
-            href={`/tags/${encodeURIComponent(post.data.tags[0])}/`}
-            class="hidden sm:inline hover:text-[var(--accent-seal)] transition-colors truncate"
-          >
-            #{post.data.tags[0]}
-          </a>
-        </>
-      )}
+    {!compact && <p>{summary}</p>}
+    <div class="details">
+      <time datetime={date}>
+        <CalendarDays size={14} />
+        {date.replaceAll('-', '.')}
+      </time>
+      <span>
+        <Clock3 size={14} />
+        {readingMinutes} 分钟阅读
+      </span>
+      <svg
+        class="arrow"
+        width="27"
+        height="13"
+        viewBox="0 0 27 13"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.4"
+        aria-hidden="true"
+      >
+        <path d="M0 7h25l-7-6" />
+      </svg>
     </div>
-
-    <a
-      href={`/blog/${post.id}/`}
-      class="shrink-0 text-xs text-[var(--text-primary)] group-hover:text-[var(--accent-seal)] transition-colors tracking-wider"
-    >
-      阅读 →
-    </a>
   </div>
 </article>
+<style>
+  .post {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .post[hidden] {
+    display: none;
+  }
+  .picture {
+    overflow: hidden;
+    background: var(--bg-elevated);
+    aspect-ratio: 2.06;
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.85s var(--ease-out);
+  }
+  .post:hover img,
+  .post:focus-within img {
+    transform: scale(1.065);
+  }
+  .category,
+  .post :global(.save) {
+    position: absolute;
+    top: 15px;
+    z-index: 1;
+  }
+  .category {
+    left: 15px;
+    border-radius: 4px;
+    box-shadow: 0 1px 6px #14231a15;
+    padding: 6px 11px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--bg-glass);
+    font: 600 13px/1.3 var(--font-serif);
+    letter-spacing: 0.05em;
+  }
+  .category::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--accent-seal);
+    transform: rotate(45deg);
+  }
+  .category:hover,
+  .post:hover h3 {
+    color: var(--accent-seal);
+  }
+  .post :global(.save) {
+    right: 14px;
+    top: 13px;
+  }
+  .body {
+    padding: 20px 22px 18px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  h3 {
+    font: 700 20px/1.55 var(--font-serif);
+    color: var(--text-primary);
+    text-wrap: pretty;
+    transition: color 0.2s;
+  }
+  h3 a::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+  }
+  .post:focus-within {
+    outline: 2px solid var(--accent-jade);
+    outline-offset: 3px;
+  }
+  p {
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--text-secondary);
+    margin-top: 10px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+  .details {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    color: var(--text-muted);
+    font-size: 12px;
+    padding-top: 19px;
+    margin-top: auto;
+  }
+  time,
+  .details span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .arrow {
+    color: var(--accent-jade);
+    margin-left: auto;
+    transition: transform 0.3s;
+  }
+  .post:hover .arrow {
+    transform: translateX(4px);
+    color: var(--accent-seal);
+  }
+  :global(.list-view) .post {
+    flex-direction: row;
+  }
+  :global(.list-view) .picture {
+    width: 25%;
+    max-width: 275px;
+    aspect-ratio: auto;
+  }
+  :global(.list-view) .body {
+    padding-right: 60px;
+  }
+  @media (max-width: 720px) {
+    .body {
+      padding: 16px 17px;
+    }
+    h3 {
+      font-size: 19px;
+    }
+    :global(.list-view) .post {
+      padding: 16px;
+    }
+    :global(.list-view) .picture,
+    :global(.list-view) p {
+      display: none;
+    }
+    :global(.list-view) .body {
+      padding: 38px 0 0;
+    }
+    :global(.list-view) .category {
+      background: var(--accent-seal-soft);
+    }
+    :global(.list-view) .details {
+      padding-top: 12px;
+    }
+  }
+</style>

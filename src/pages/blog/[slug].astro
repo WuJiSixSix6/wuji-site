@@ -1,7 +1,7 @@
 ---
 import '../../styles/article.css';
-import { coverUrl } from '../../utils/cover';
 import Heading from '../../components/Heading.astro';
+import Headline from '../../components/Headline.astro';
 import Bookmark from '../../components/Bookmark.astro';
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -32,6 +32,7 @@ const headings = rawHeadings.map((heading, i) => ({
   text: remarkPluginFrontmatter.tocLabels?.[i] ?? heading.text,
 }));
 const { wordCount, readingMinutes } = computePostMeta(post.body);
+const headline = post.data.shortTitle ?? post.data.title;
 const relatedPosts = getRelatedPosts(post, allPosts, 2);
 ---
 
@@ -49,7 +50,7 @@ const relatedPosts = getRelatedPosts(post, allPosts, 2);
       </a>
       <span>/</span>
       <a href="/blog/" class="hover:text-[var(--text-primary)] transition-colors">
-        文集
+        文章
       </a>
       <span>/</span>
       <a
@@ -62,21 +63,15 @@ const relatedPosts = getRelatedPosts(post, allPosts, 2);
 
     <header class="reader-header">
       <div>
-        <div class="flex flex-wrap items-center gap-3 text-sm text-[var(--text-muted)] mb-4">
-          {post.data.pinned && <span class="wuji-seal px-1.5 py-1 text-xs">卷首</span>}
-          <time>{formatDateCN(post.data.pubDate)}</time>
-          {post.data.updatedDate && <span>修订于 {formatDateCN(post.data.updatedDate)}</span>}
-        </div>
-        <h1>{post.data.title}</h1>
-        {post.data.subtitle && (
-          <p class="mt-4 text-base text-[var(--text-secondary)] leading-relaxed font-editorial">
-            {post.data.subtitle}
-          </p>
-        )}
+        <h1>
+          <Headline text={headline} />
+        </h1>
+        <p class="lead">{post.data.excerpt ?? post.data.summary}</p>
       </div>
-      <img class="frontispiece" src={coverUrl(post.data.coverImage)} alt="" width="555" height="274" />
       <div class="meta">
-        <span>{SITE.author}</span>
+        <span>{SITE.name}</span>
+        <time>{formatDateCN(post.data.pubDate)}</time>
+        {post.data.updatedDate && <span>修订于 {formatDateCN(post.data.updatedDate)}</span>}
         <span>约 {wordCount.toLocaleString()} 字</span>
         <span>预计 {readingMinutes} 分钟</span>
         <nav class="flex flex-wrap gap-3" aria-label="文章标签">
@@ -84,24 +79,18 @@ const relatedPosts = getRelatedPosts(post, allPosts, 2);
             <a href={`/tags/${encodeURIComponent(tag)}/`}>#{tag}</a>
           ))}
         </nav>
-        <button id="copy-article-link-btn" type="button">
-          复制链接
-        </button>
-        <Bookmark slug={post.id} />
+        <div class="actions">
+          <button id="copy-article-link-btn" type="button">
+            复制链接
+          </button>
+          <Bookmark slug={post.id} />
+        </div>
       </div>
     </header>
 
     <div class="reading-layout">
       <TableOfContents headings={headings} />
       <div class="min-w-0">
-        <!-- Executive Summary Box (提要) -->
-        <section aria-label="文章摘要" class="mb-10 pl-5 py-1 border-l-2 border-[var(--accent-seal)]">
-          <p class="text-xs font-editorial tracking-[0.2em] text-[var(--accent-seal)] mb-2">提要</p>
-          <p class="text-[15px] text-[var(--text-secondary)] leading-[1.88] font-editorial">
-            {post.data.summary}
-          </p>
-        </section>
-
         <!-- Rendered Markdown / MDX Prose -->
         <div class="wuji-prose">
           <Content />
@@ -110,39 +99,13 @@ const relatedPosts = getRelatedPosts(post, allPosts, 2);
         <!-- Interactive Vermilion Seal Stamp Colophon -->
         <ArticleSealStamp slug={post.id} />
 
-        <!-- Quiet Author Colophon -->
-        <div class="mt-10 py-6 border-t border-b border-[var(--border-hairline)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="flex items-center gap-3.5">
-            <span class="wuji-seal w-9 h-9 text-sm shrink-0">无极</span>
-            <div>
-              <div class="text-sm font-bold text-[var(--text-primary)] font-editorial">
-                {SITE.author}
-              </div>
-              <p class="text-xs text-[var(--text-muted)] mt-0.5">{SITE.tagline} 感谢阅览。</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-5 text-xs text-[var(--text-muted)]">
-            <a
-              href={SITE.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="hover:text-[var(--text-primary)] transition-colors"
-            >
-              GitHub ↗
-            </a>
-            <a href="/rss.xml" class="hover:text-[var(--accent-seal)] transition-colors">
-              RSS 订阅
-            </a>
-          </div>
-        </div>
-
         <!-- Prev / Next Navigation -->
         <nav aria-label="上下篇导航" class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
           {prevPost ? (
             <a href={`/blog/${prevPost.id}/`} class="group block py-3">
               <span class="text-xs text-[var(--text-muted)]">← 上一篇</span>
               <span class="mt-1.5 block text-sm sm:text-base font-bold font-editorial text-[var(--text-primary)] group-hover:text-[var(--accent-seal)] transition-colors line-clamp-2">
-                {prevPost.data.title}
+                {prevPost.data.shortTitle ?? prevPost.data.title}
               </span>
             </a>
           ) : (
@@ -153,7 +116,7 @@ const relatedPosts = getRelatedPosts(post, allPosts, 2);
             <a href={`/blog/${nextPost.id}/`} class="group block py-3 sm:text-right">
               <span class="text-xs text-[var(--text-muted)]">下一篇 →</span>
               <span class="mt-1.5 block text-sm sm:text-base font-bold font-editorial text-[var(--text-primary)] group-hover:text-[var(--accent-seal)] transition-colors line-clamp-2">
-                {nextPost.data.title}
+                {nextPost.data.shortTitle ?? nextPost.data.title}
               </span>
             </a>
           )}
@@ -164,14 +127,14 @@ const relatedPosts = getRelatedPosts(post, allPosts, 2);
     <!-- Related Articles -->
     {relatedPosts.length > 0 && (
       <section class="mt-16 pt-10 border-t border-[var(--border-hairline)]">
-        <Heading text="延伸阅读" mark="阅">
+        <Heading text="延伸阅读">
           <a href="/blog/" class="text-sm text-[var(--accent-jade)]">
             全部文章 →
           </a>
         </Heading>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           {relatedPosts.map((rp) => (
-            <PostCard post={rp} compact />
+            <PostCard post={rp} compact heading="h3" />
           ))}
         </div>
       </section>
@@ -187,29 +150,24 @@ const relatedPosts = getRelatedPosts(post, allPosts, 2);
     max-width: 1080px;
   }
   .reader-header {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 29%;
-    align-items: center;
-    column-gap: 5%;
     padding-bottom: 22px;
     border-bottom: 1px solid var(--border-strong);
   }
   h1 {
     font: 700 clamp(28px, 3vw, 41px)/1.4 var(--font-serif);
-    text-wrap: pretty;
+    text-wrap: balance;
   }
-  .frontispiece {
-    width: 100%;
-    height: 100%;
-    max-height: 220px;
-    object-fit: cover;
-    border-radius: 8px;
-    box-shadow: var(--shadow);
+  .lead {
+    max-width: 45em;
+    font-size: 17px;
+    color: var(--text-secondary);
+    line-height: 1.86;
+    margin-top: 18px;
   }
   .meta {
     display: flex;
     flex-wrap: wrap;
-    grid-column: 1/-1;
+
     align-items: center;
     gap: 12px 17px;
     margin-top: 25px;
@@ -218,6 +176,11 @@ const relatedPosts = getRelatedPosts(post, allPosts, 2);
   }
   .meta nav {
     margin-left: auto;
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
   }
   .meta button,
   .meta a:hover {
@@ -258,7 +221,7 @@ const relatedPosts = getRelatedPosts(post, allPosts, 2);
       order: 1;
       width: 100%;
     }
-    .meta button {
+    .actions {
       margin-left: auto;
     }
   }
@@ -266,17 +229,43 @@ const relatedPosts = getRelatedPosts(post, allPosts, 2);
     .reader-header {
       display: block;
     }
-    .frontispiece {
-      display: none;
+    .lead {
+      font-size: 15px;
     }
     .meta {
       font-size: 12px;
       gap: 10px;
     }
     .meta nav {
-      width: auto;
       margin: 0;
+    }
+    .actions {
+      gap: 6px;
+    }
+  }
+  @media (max-width: 540px) {
+    .meta {
+      margin-top: 16px;
+      gap: 7px 10px;
+    }
+    .meta nav {
       order: 0;
+      flex: 1;
+      min-width: 55%;
+      gap: 5px 8px;
+      line-height: 1.7;
+    }
+    .meta span:last-of-type {
+      flex: 1 0 auto;
+    }
+    .actions {
+      flex-shrink: 0;
+    }
+    .reader-header {
+      padding-bottom: 15px;
+    }
+    .reading-layout {
+      margin-top: 23px;
     }
   }
 </style>

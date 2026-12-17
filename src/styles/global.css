@@ -1,28 +1,21 @@
 @import 'tailwindcss';
 
-@font-face {
-  font-family: WujiBrush;
-  src: url('../assets/fonts/wuji.woff2') format('woff2');
-  font-display: swap;
-}
 :root {
-  --bg-canvas: #faf8f1;
-  --bg-surface: #fffdf7;
-  --bg-elevated: #f3efe4;
+  --bg-canvas: #f8f7f3;
+  --bg-surface: #fcfbf8;
+  --bg-elevated: #efede7;
   --bg-glass: rgba(251, 249, 242, 0.94);
-  --ink-primary: #142c2b;
-  --text-primary: #1c302d;
-  --text-secondary: #425350;
-  --text-muted: #696c61;
-  --accent-seal: #b63d2d;
-  --accent-seal-soft: #b63d2d0e;
-  --accent-jade: #16645b;
-  --accent-jade-soft: #16645b10;
+  --ink-primary: #1c1b18;
+  --text-primary: #262420;
+  --text-secondary: #565450;
+  --text-muted: #706e68;
+  --accent-seal: #a43824;
+  --accent-seal-soft: #a438240e;
+  --accent-jade: #38574e;
+  --accent-jade-soft: #38574e10;
   --accent-amber: #96621e;
-  --accent-crimson: #b53f31;
   --border-hairline: #5c492d25;
   --border-strong: #5c492d50;
-  --gilt: #bb9154;
   --shadow: 0 6px 22px #4732150a, 0 1px 3px #47321505;
   --font-serif:
     'Songti SC', STSong, 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', Georgia, serif;
@@ -31,29 +24,25 @@
     'Microsoft YaHei', sans-serif;
   --font-calligraphy: 'Kaiti SC', STKaiti, KaiTi, 'BiauKai', var(--font-serif);
   --font-mono: 'SFMono-Regular', Menlo, Monaco, Consolas, ui-monospace, monospace;
-  --font-brush: WujiBrush, var(--font-calligraphy);
-  --font-display: var(--font-brush);
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 html.dark {
   color-scheme: dark;
-  --bg-canvas: #081822;
-  --bg-surface: #102531;
-  --bg-elevated: #1a3340;
-  --bg-glass: rgba(8, 24, 34, 0.94);
-  --ink-primary: #fff4d7;
+  --bg-canvas: #171816;
+  --bg-surface: #20211f;
+  --bg-elevated: #282927;
+  --bg-glass: rgba(23, 24, 22, 0.94);
+  --ink-primary: #f4efe5;
   --text-primary: #f1eddf;
-  --text-secondary: #c0cfcb;
-  --text-muted: #99adae;
+  --text-secondary: #cdcac1;
+  --text-muted: #aaa99f;
   --accent-seal: #ff9174;
   --accent-seal-soft: #ff917416;
-  --accent-jade: #7cd6be;
-  --accent-jade-soft: #7cd6be16;
+  --accent-jade: #acc9b9;
+  --accent-jade-soft: #acc9b916;
   --accent-amber: #eac88b;
-  --accent-crimson: #f07b66;
   --border-hairline: #f8e9c823;
   --border-strong: #f8e9c84d;
-  --gilt: #dcb579;
   --shadow: 0 6px 22px #0002;
 }
 @layer base {
@@ -66,11 +55,10 @@ html.dark {
   }
   body {
     min-height: 100vh;
-    background: radial-gradient(ellipse 90% 600px at 80% 0, var(--accent-jade-soft), transparent);
     overflow-wrap: break-word;
   }
-  body.landscape {
-    background: none;
+  main {
+    scroll-margin-top: 90px;
   }
   ::selection {
     background: #bc563638;
@@ -104,7 +92,7 @@ html.dark {
   top: 12px;
 }
 .shell {
-  width: min(1160px, 88%);
+  width: min(1080px, 88%);
   margin-inline: auto;
 }
 @media (max-width: 800px) {
@@ -126,7 +114,6 @@ html.dark {
 }
 .icon-btn:hover {
   color: var(--accent-seal);
-  background: var(--accent-seal-soft);
 }
 .icon-btn:active {
   transform: scale(0.92);
@@ -149,29 +136,6 @@ html.dark {
   border: 1px solid #ac3422;
   border-radius: 3px;
   box-shadow: inset 0 0 0 1px #ffe4bb99;
-}
-.ink-rule {
-  height: 1px;
-  border: 0;
-  background: var(--border-hairline);
-}
-.wuji-card {
-  position: relative;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
-  border-radius: 10px;
-  box-shadow: var(--shadow);
-  transition:
-    border-color 0.3s,
-    transform 0.35s var(--ease-out),
-    box-shadow 0.3s;
-}
-@media (hover: hover) {
-  .wuji-card:hover {
-    transform: translateY(-5px);
-    border-color: var(--border-strong);
-    box-shadow: 0 13px 36px #43341617;
-  }
 }
 @keyframes rise {
   from {
@@ -223,21 +187,14 @@ html.dark {
 
 .post-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-}
-@media (max-width: 1020px) {
-  .post-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-  }
-}
-@media (max-width: 680px) {
-  .post-grid {
-    grid-template-columns: 1fr;
-  }
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 6%;
 }
 .post-grid.list-view {
-  grid-template-columns: 1fr;
-  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (max-width: 760px) {
+  .post-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

@@ -12,8 +12,8 @@ tags:
   - 工程架构
 featured: false
 pinned: false
-coverImage: wall
-coverTheme: jade-nebula
+shortTitle: 用 TypeScript 写一个多模型路由器
+excerpt: 改几行代码、通读一份长报告，适合用的模型往往不同。这里按任务难度和预算分配请求。
 ---
 
 在海外三强以高阶推理旗舰激烈博弈的同时，2026 年 11 月的国产与开源大模型阵营走出了一条极具务实精神的突围之路：**用更激进的架构压缩单位任务成本，用开源权重守住私有化底线，并率先向科研与产业深水区渗透。**

@@ -15,10 +15,8 @@ const blog = defineCollection({
     featured: z.boolean().default(false),
     pinned: z.boolean().default(false),
     draft: z.boolean().default(false),
-    coverTheme: z
-      .enum(['celestial-gold', 'jade-nebula', 'obsidian-aurora', 'crimson-ink', 'azure-void'])
-      .default('celestial-gold'),
-    coverImage: z.string().optional(),
+    shortTitle: z.string().optional(),
+    excerpt: z.string().optional(),
   }),
 });
 

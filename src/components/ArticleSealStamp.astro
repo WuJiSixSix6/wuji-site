@@ -6,7 +6,7 @@ const { slug } = Astro.props;
 ---
 
 <section
-  class="my-12 p-6 border border-[var(--border-hairline)] bg-[var(--bg-surface)] rounded-xl"
+  class="my-12 py-7 border-y border-[var(--border-hairline)]"
   data-seal-slug={slug}
   id="wuji-seal-colophon"
 >
@@ -14,13 +14,9 @@ const { slug } = Astro.props;
     <div class="space-y-1">
       <div class="flex items-center gap-2">
         <span class="wuji-seal w-5 h-5 text-[11px]">印</span>
-        <span class="text-xs font-editorial tracking-[0.2em] text-[var(--text-primary)]">
-          卷尾落印
-        </span>
+        <span class="text-xs font-editorial tracking-[0.2em] text-[var(--text-primary)]">卷尾落印</span>
       </div>
-      <p class="text-xs text-[var(--text-muted)]">
-        择一方印，记下此刻。印记仅保存在本机。
-      </p>
+      <p class="text-xs text-[var(--text-muted)]">印记保存在这台设备上。</p>
     </div>
 
     <div class="flex flex-wrap items-center gap-2.5">
@@ -30,7 +26,9 @@ const { slug } = Astro.props;
         class="seal-trigger inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] border border-[var(--accent-seal)]/45 text-xs text-[var(--accent-seal)] hover:bg-[var(--accent-seal)] hover:text-[#f6f1e7] transition-colors cursor-pointer"
       >
         <span class="font-calligraphy text-sm">绝妙</span>
-        <span class="font-mono opacity-80" data-count-for="绝妙">0</span>
+        <span class="font-mono opacity-80" data-count-for="绝妙">
+          0
+        </span>
       </button>
       <button
         type="button"
@@ -38,7 +36,9 @@ const { slug } = Astro.props;
         class="seal-trigger inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] border border-[var(--border-strong)] text-xs text-[var(--text-primary)] hover:border-[var(--accent-seal)] hover:text-[var(--accent-seal)] transition-colors cursor-pointer"
       >
         <span class="font-calligraphy text-sm">已阅</span>
-        <span class="font-mono opacity-75" data-count-for="已阅">0</span>
+        <span class="font-mono opacity-75" data-count-for="已阅">
+          0
+        </span>
       </button>
       <button
         type="button"
@@ -46,12 +46,17 @@ const { slug } = Astro.props;
         class="seal-trigger inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] border border-[var(--border-hairline)] text-xs text-[var(--text-secondary)] hover:border-[var(--accent-jade)] hover:text-[var(--accent-jade)] transition-colors cursor-pointer"
       >
         <span class="font-calligraphy text-sm">清雅</span>
-        <span class="font-mono opacity-75" data-count-for="清雅">0</span>
+        <span class="font-mono opacity-75" data-count-for="清雅">
+          0
+        </span>
       </button>
     </div>
   </div>
 
-  <div id="wuji-stamped-marks" class="mt-4 pt-4 border-t border-[var(--border-hairline)] hidden flex-wrap items-center gap-2.5">
+  <div
+    id="wuji-stamped-marks"
+    class="mt-4 pt-4 border-t border-[var(--border-hairline)] hidden flex-wrap items-center gap-2.5"
+  >
     <span class="text-xs text-[var(--text-muted)] mr-1">已印：</span>
   </div>
 </section>
@@ -63,7 +68,9 @@ const { slug } = Astro.props;
     const slug = box.dataset.sealSlug || 'default';
     const key = `wuji-seals-${slug}`;
     let stored: Record<string, number> = {};
-    try { stored = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch {}
+    try {
+      stored = JSON.parse(localStorage.getItem(key) || '{}') || {};
+    } catch {}
 
     function syncUI() {
       let hasAny = false;
@@ -79,10 +86,10 @@ const { slug } = Astro.props;
         marksWrap.classList.add('flex');
         const label = '<span class="text-xs text-[var(--text-muted)] mr-1">已印：</span>';
         const badges = Object.entries(stored)
-          .filter(([w, c]) => ['绝妙','已阅','清雅'].includes(w) && Number.isInteger(c) && c > 0)
+          .filter(([w, c]) => ['绝妙', '已阅', '清雅'].includes(w) && Number.isInteger(c) && c > 0)
           .map(
             ([w, c]) =>
-              `<span class="wuji-seal px-2 py-1 text-xs animate-stamp-pop">${w}${c > 1 ? ` ×${c}` : ''}</span>`
+              `<span class="wuji-seal px-2 py-1 text-xs animate-stamp-pop">${w}${c > 1 ? ` ×${c}` : ''}</span>`,
           )
           .join('');
         marksWrap.innerHTML = label + badges;
@@ -95,11 +102,16 @@ const { slug } = Astro.props;
       btn.addEventListener('click', () => {
         const word = btn.dataset.stampWord || '无极';
         stored[word] = (stored[word] || 0) + 1;
-        try { localStorage.setItem(key, JSON.stringify(stored)); } catch {}
+        try {
+          localStorage.setItem(key, JSON.stringify(stored));
+        } catch {}
         syncUI();
 
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          btn.animate([{transform:'scale(.88)'},{transform:'scale(1.1)'},{transform:'none'}],{duration:300});
+          btn.animate(
+            [{ transform: 'scale(.88)' }, { transform: 'scale(1.1)' }, { transform: 'none' }],
+            { duration: 300 },
+          );
         }
       });
     });

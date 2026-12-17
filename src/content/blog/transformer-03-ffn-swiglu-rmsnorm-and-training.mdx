@@ -12,8 +12,8 @@ tags:
   - LLM架构
 featured: false
 pinned: false
-coverImage: eaves
-coverTheme: obsidian-aurora
+shortTitle: 用 PyTorch 拼一个 Transformer 解码器
+excerpt: 注意力之外还缺几块。把归一化、门控前馈网络和残差连接接起来，跑一次前向传播。
 ---
 
 如果只看论文标题 *Attention Is All You Need*，很容易误以为注意力层占据了全部参数。实际上，在现代大语言模型中，**前馈网络（FFN）占了总参数量的约 2/3**，而归一化与残差连接的位置直接决定了百层深网能否稳定收敛。

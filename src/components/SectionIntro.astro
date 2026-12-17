@@ -4,61 +4,32 @@ interface Props {
 }
 ---
 
-<header class="intro">
-  <h1>
-    {Astro.props.title}
-    <span class="wuji-seal" aria-hidden="true">
-      无极
-    </span>
-  </h1>
-  <div class="desc">
+<header>
+  <h1>{Astro.props.title}</h1>
+  <p>
     <slot />
-  </div>
+  </p>
 </header>
 <style>
-  .intro {
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--ink-primary);
     margin-bottom: 36px;
-    padding-bottom: 32px;
-    position: relative;
-    isolation: isolate;
-    border-bottom: 1px solid var(--border-strong);
-  }
-  .intro::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: -40px 0 0 40%;
-    background: url('../assets/sky/day-phone.avif') center 57% / cover;
-    opacity: 0.78;
-    mask-image: radial-gradient(ellipse 51% 53% at 53% 51%, #000 20%, transparent 93%);
-  }
-  :global(.dark) .intro::before {
-    background-image: url('../assets/sky/night-phone.avif');
+    padding-bottom: 21px;
   }
   h1 {
-    display: flex;
-    gap: 15px;
-    align-items: center;
-    font: normal clamp(42px, 5vw, 62px)/1.3 var(--font-brush);
+    font: 700 clamp(30px, 4.1vw, 42px)/1.3 var(--font-serif);
+    letter-spacing: 0.04em;
   }
-  .wuji-seal {
-    writing-mode: vertical-rl;
-    padding: 4px 2px;
-    font: normal 14px/1.1 var(--font-brush);
-    transform: rotate(4deg);
+  p {
+    font: 14px/1.8 var(--font-sans);
+    color: var(--text-muted);
   }
-  .desc {
-    margin-top: 14px;
-    font-size: 15px;
-    color: var(--text-secondary);
-  }
-  @media (max-width: 700px) {
-    .intro::before {
-      opacity: 0.32;
-      inset: 0 -18px 0 10%;
-    }
-    .desc {
-      font-size: 14px;
-    }
+  p:empty {
+    display: none;
   }
 </style>

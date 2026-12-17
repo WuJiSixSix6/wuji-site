@@ -1,122 +1,67 @@
 ---
-import SectionIntro from '../components/SectionIntro.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionIntro from '../components/SectionIntro.astro';
 import { SITE } from '../data/site';
-import { getPublishedPosts, getTotalStats } from '../utils/blog';
-
-const posts = await getPublishedPosts();
-const stats = getTotalStats(posts);
-
-const capabilities = [
-  {
-    num: '01',
-    title: 'Markdown 直转静态网页',
-    desc: '向 src/content/blog/ 放入 .md 或 .mdx 文稿，编译期即生成完整静态页面、SEO 信息、RSS 与站点地图。',
-  },
-  {
-    num: '02',
-    title: 'KaTeX 数学公式排版',
-    desc: '原生支持行内与块级 LaTeX 数学公式，字体与样式本地打包，零外部阻塞。',
-  },
-  {
-    num: '03',
-    title: 'Shiki 双主题代码刊刻',
-    desc: '随宣纸 / 墨夜模式自动切换语法配色，内置行号、语言标识与一键复制。',
-  },
-  {
-    num: '04',
-    title: '哔哩哔哩与多平台视频',
-    desc: '纯 Markdown 一行指令即可嵌入 B 站（BV号）、YouTube 或直链 MP4 影画卡片。',
-  },
-  {
-    num: '05',
-    title: '全站本地检索与互动墨韵',
-    desc: '按 ⌘K 或 Ctrl+K 检索文章。首页可切换四季景致，文章可收藏、落印，记录保存在本机。',
-  },
-  {
-    num: '06',
-    title: 'GitHub Actions 自动发布',
-    desc: '源码托管在 GitHub。主分支更新后自动构建静态页面，预先压缩并同步到 Nginx。',
-  },
-];
 ---
 
-<BaseLayout title="关于无极" description="认识无极 (WuJi) 与这座数字花园背后的设计理念和技术架构。">
-  <section class="max-w-4xl mx-auto px-5 sm:px-8 pt-8 pb-20 space-y-14">
-    <SectionIntro title="关于无极">{SITE.tagline}</SectionIntro>
-    <header class="pb-10 border-b border-[var(--border-strong)]">
-      <p class="text-base sm:text-lg text-[var(--text-secondary)] leading-[1.95] max-w-2xl font-editorial">
-        这里记录我对计算机科学、数学推导、前端美学与系统架构的长期思考。
-        文章里有证明、有可运行的代码，也有能逐步操作的算法演示。
-      </p>
-      <div class="mt-7 flex flex-wrap items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
-        <div class="flex flex-wrap items-center gap-4 font-mono">
-          <span>藏文 {stats.postCount} 篇</span>
-          <span>·</span>
-          <span>累计 {stats.totalWords.toLocaleString()} 字</span>
-          <span>·</span>
-          <span>{stats.categoryCount} 卷目 / {stats.tagCount} 标签</span>
-        </div>
-        <div class="flex items-center gap-5">
-          <a
-            href={SITE.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-[var(--text-secondary)] hover:text-[var(--accent-seal)] transition-colors"
-          >
-            GitHub · WuJiSixSix6 ↗
-          </a>
-          <a
-            href="/rss.xml"
-            class="text-[var(--text-secondary)] hover:text-[var(--accent-seal)] transition-colors"
-          >
-            RSS 订阅
-          </a>
-        </div>
-      </div>
-    </header>
-
-    <!-- Philosophy -->
-    <section class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-      <div class="md:col-span-4">
-        <h2 class="text-sm font-editorial tracking-[0.2em] text-[var(--text-muted)]">
-          为何名为「无极」
-        </h2>
-      </div>
-      <div class="md:col-span-8 space-y-4 text-[15px] text-[var(--text-secondary)] leading-[1.92]">
-        <p>
-          无极意味着不被既有边界所困：既追求底层原理的数学严谨，也钟情于文字与界面的克制美感；既能深入复杂系统的工程肌理，也懂得在表达上做减法。
-        </p>
-        <p>
-          首页以青绿山水绘出日月和四季。翻开文章，画卷收起，留出纸面给文字、公式与代码。
-        </p>
-      </div>
-    </section>
-
-    <hr class="ink-rule" />
-
-    <!-- Capabilities Ruled Index -->
-    <section>
-      <h2 class="text-sm font-editorial tracking-[0.2em] text-[var(--text-muted)] mb-6">
-        站点架构与能力
-      </h2>
-      <div class="border-t border-[var(--border-strong)]">
-        {
-          capabilities.map((cap) => (
-            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 py-5 border-b border-[var(--border-hairline)] items-baseline">
-              <div class="sm:col-span-4 flex items-baseline gap-3">
-                <span class="font-mono text-xs text-[var(--text-muted)]">{cap.num}</span>
-                <h3 class="text-[15px] font-bold font-editorial text-[var(--text-primary)]">
-                  {cap.title}
-                </h3>
-              </div>
-              <p class="sm:col-span-8 text-sm text-[var(--text-secondary)] leading-relaxed pl-7 sm:pl-0">
-                {cap.desc}
-              </p>
-            </div>
-          ))
-        }
-      </div>
-    </section>
+<BaseLayout title="关于" description="关于无极、这些笔记和首页的手卷。">
+  <section class="shell">
+    <SectionIntro title="关于无极" />
+    <p>
+      你好，我是无极。取这个名字，是想提醒自己，写东西不用囿于一个领域。这里有算法推导、读论文时的笔记，也有写代码碰到的小问题。
+    </p>
+    <p>
+      有些步骤用文字很难讲清。比如 KMP 匹配失败的那一刻，两个指针分别停在哪里？我把它做成了
+      <a href="/blog/kmp-02-matching-animation-and-amortized-proof/">可以逐步播放的演示</a>
+      。你可以换掉输入，看看哪里会发生回退。
+    </p>
+    <p>
+      写 <a href="/categories/Transformer%20原理/">Transformer</a>{' '}
+      时，我喜欢先把张量的形状画出来，再把公式译成
+      PyTorch。你可以按顺序读，也可以从某个不明白的式子开始。
+    </p>
+    <p>
+      如果发现推导有误，欢迎<a href={`mailto:${SITE.email}`}>写信给我</a>，或在{' '}
+      <a href={SITE.repoUrl}>GitHub</a> 上指出来。新文章可以通过 <a href="/rss.xml">RSS</a> 订阅。
+    </p>
+    <h2>卷首的画</h2>
+    <p>
+      首页的手卷节选自清代萧云从的《山水清音图》。画心长近八米，绘于 1664
+      年。拖动画面可以从右向左看，点「展卷」可以放大。
+    </p>
+    <p class="credit">
+      <a href="https://www.clevelandart.org/art/1954.262" target="_blank" rel="noopener noreferrer">
+        克利夫兰艺术博物馆
+      </a>
+      藏，John L. Severance Fund，1954.262。图像来自馆方开放馆藏，CC0。
+    </p>
   </section>
 </BaseLayout>
+<style>
+  .shell {
+    max-width: 730px;
+    padding: 34px 0 90px;
+  }
+  p {
+    font: 400 17px/2 var(--font-sans);
+    color: var(--text-secondary);
+    margin-top: 20px;
+  }
+  h2 {
+    font: 700 24px var(--font-serif);
+    margin-top: 50px;
+  }
+  a {
+    text-decoration: underline;
+    text-decoration-color: var(--border-strong);
+    text-underline-offset: 5px;
+    color: var(--ink-primary);
+  }
+  a:hover {
+    color: var(--accent-seal);
+  }
+  .credit {
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>

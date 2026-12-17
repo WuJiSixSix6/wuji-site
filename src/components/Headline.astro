@@ -1,0 +1,17 @@
+---
+interface Props {
+  text: string;
+}
+---
+
+{/* Keep short clauses together on narrow screens. */}
+{Astro.props.text.split(/(?<=，)/).map((phrase) => (
+  <span>{phrase}</span>
+))}
+<style>
+  span {
+    display: inline-block;
+    max-width: 100%;
+    text-wrap: balance;
+  }
+</style>

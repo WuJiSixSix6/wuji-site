@@ -16,13 +16,19 @@ export const GET: APIRoute = async () => {
 
     return {
       slug: post.id,
-      title: post.data.title,
-      summary: post.data.summary,
+      title: post.data.shortTitle ?? post.data.title,
+      summary: post.data.excerpt ?? post.data.summary,
       category: post.data.category,
       tags: post.data.tags,
       date: formatDate(post.data.pubDate),
       readingMinutes,
-      content: plainContent,
+      content: [
+        post.data.shortTitle && post.data.title,
+        post.data.excerpt && post.data.summary,
+        plainContent,
+      ]
+        .filter(Boolean)
+        .join(' '),
     };
   });
 

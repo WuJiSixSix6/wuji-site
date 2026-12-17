@@ -11,8 +11,8 @@ tags:
   - 算法进阶
 featured: false
 pinned: false
-coverImage: pine
-coverTheme: obsidian-aurora
+shortTitle: 从字符串的最短周期说到自动机
+excerpt: 给定一段字符串，怎么判断它是由更短的串重复拼成的？前缀函数的最后一个值就能派上用场。
 ---
 
 多数人对 KMP 的理解止步于「判断子串是否存在」，但实际上，前缀函数 $\pi$ 本身是**字符串内部对称性与周期结构的完整指纹**。一旦把它视作一个有限状态机，许多看似棘手的字符串问题都会迎刃而解。

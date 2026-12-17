@@ -12,8 +12,8 @@ tags:
   - Qwen4-Max
 featured: true
 pinned: false
-coverImage: sphere
-coverTheme: crimson-ink
+shortTitle: 大模型观察，2026 年 11 月
+excerpt: 把几家模型放在一起，按长文本、编程和推理成本分别比较，看看它们在设计上做了哪些取舍。
 ---
 
 2026 年 11 月注定会被写入人工智能发展史。短短三周内，OpenAI、Anthropic、Google DeepMind 以及阿里云、DeepSeek、智谱、月之暗面等中外头部实验室几乎同步亮出新一代底牌。

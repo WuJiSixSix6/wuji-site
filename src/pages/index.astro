@@ -1,137 +1,196 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ScrollHero from '../components/ScrollHero.astro';
+import Handscroll from '../components/Handscroll.astro';
 import Heading from '../components/Heading.astro';
 import PostCard from '../components/PostCard.astro';
-import Bookmark from '../components/Bookmark.astro';
-import { ArrowRight } from 'lucide-astro';
-import { getPublishedPosts, getFeaturedPosts, formatDate, computePostMeta } from '../utils/blog';
+import { getPublishedPosts, getCategoriesMap, getFeaturedPosts } from '../utils/blog';
+import { ArrowUpRight, Shuffle } from 'lucide-astro';
 
 const posts = await getPublishedPosts();
 const featured = getFeaturedPosts(posts);
-const recent = posts.filter((p) => !featured.includes(p));
+const categories = getCategoriesMap(posts);
+const order = [...new Set([...featured, ...posts])];
 ---
 
-<BaseLayout landscape>
-  <ScrollHero count={posts.length} />
-  <div class="shell home">
-    <section id="featured">
-      <Heading text="精选文章">
-        <a class="more" href="/blog/">
-          全部文章 <ArrowRight size={17} />
-        </a>
-      </Heading>
-      <div class="post-grid">
-        {featured.map((post) => (
-          <PostCard post={post} />
-        ))}
-      </div>
-    </section>
-    {recent.length > 0 && (
-      <section class="recent">
-        <Heading text="近期新作" mark="新">
-          <a class="more" href="/archive/">
-            时间归档 <ArrowRight size={17} />
+<BaseLayout>
+  <div class="shell">
+    <Handscroll />
+    <div class="columns">
+      <section id="featured">
+        <Heading text="选读">
+          <a href="/blog/" class="all">
+            全部文章 <span aria-hidden="true">→</span>
           </a>
         </Heading>
-        {recent.slice(0, 7).map((post) => (
-          <div class="entry">
-            <a href={`/blog/${post.id}/`} data-post-link>
-              <time datetime={formatDate(post.data.pubDate)}>
-                {formatDate(post.data.pubDate).replaceAll('-', '.')}
-              </time>
-              <span class="topic">{post.data.category}</span>
-              <h3>{post.data.title}</h3>
-              <span class="duration">{computePostMeta(post.body).readingMinutes} 分钟</span>
-            </a>
-            <Bookmark slug={post.id} />
-          </div>
+        {order.slice(0, 6).map((post) => (
+          <PostCard post={post} heading="h3" />
         ))}
+        <a href="/blog/" class="all bottom">
+          浏览全部 {posts.length} 篇 <span aria-hidden="true">→</span>
+        </a>
       </section>
-    )}
+      <aside>
+        <Heading text="专题">
+          <a class="all" href="/tags/">
+            标签索引
+          </a>
+        </Heading>
+        {categories.map((cat) => (
+          <details name="series">
+            <summary>
+              <span>{cat.name}</span>
+              <small>{cat.count} 篇</small>
+              <i aria-hidden="true"></i>
+            </summary>
+            <ol>
+              {cat.posts
+                .slice()
+                .sort((a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf())
+                .map((post) => (
+                  <li>
+                    <a href={`/blog/${post.id}/`}>{post.data.shortTitle ?? post.data.title}</a>
+                  </li>
+                ))}
+            </ol>
+            <a class="series" href={`/categories/${encodeURIComponent(cat.name)}/`}>
+              专题页 <ArrowUpRight size={14} />
+            </a>
+          </details>
+        ))}
+        {posts.length > 0 && (
+          <button
+            type="button"
+            id="random-essay"
+            data-links={JSON.stringify(posts.map((p) => `/blog/${p.id}/`))}
+          >
+            <Shuffle size={15} /> 随机读一篇
+          </button>
+        )}
+      </aside>
+    </div>
   </div>
 </BaseLayout>
 <style>
-  .home {
-    padding-block: 30px 86px;
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 26%;
+    gap: 8%;
+    padding: 40px 0 80px;
   }
-  #featured {
-    scroll-margin-top: 104px;
-  }
-  .more {
-    display: flex;
+  .all,
+  #random-essay,
+  .series {
+    display: inline-flex;
     align-items: center;
-    gap: 8px;
-    font: 600 15px/1.6 var(--font-serif);
-    color: var(--accent-jade);
+    gap: 9px;
+    color: var(--text-muted);
+    font: 14px/1.6 var(--font-sans);
+    transition: color 0.25s;
   }
-  .more :global(svg) {
-    transition: transform 0.3s;
-  }
-  .more:hover {
+  .all:hover,
+  #random-essay:hover,
+  .series:hover,
+  li a:hover {
     color: var(--accent-seal);
   }
-  .more:hover :global(svg) {
+  .all span {
+    transition: transform 0.22s;
+    font-size: 17px;
+    line-height: 1;
+  }
+  .all:hover span {
     transform: translateX(4px);
   }
-  .recent {
-    margin-top: 65px;
+  .bottom {
+    margin-top: 26px;
   }
-  .entry,
-  .entry a {
+  details {
+    border-bottom: 1px solid var(--border-hairline);
+  }
+  summary {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 16px;
+    list-style: none;
+    padding-block: 22px;
+    font: 600 18px/1.4 var(--font-serif);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:hover,
+  details[open] summary {
+    color: var(--accent-seal);
+  }
+  small {
+    margin-left: auto;
+    font: 13px var(--font-sans);
     color: var(--text-muted);
+  }
+  i {
+    width: 13px;
+    height: 1px;
+    position: relative;
+    background: currentColor;
+  }
+  i:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: currentColor;
+    transform: rotate(90deg);
+    transition: transform 0.32s;
+  }
+  details[open] i:after {
+    transform: rotate(0deg);
+  }
+  ol {
+    list-style: decimal;
+    padding: 0 0 0 1.35em;
+    font: 15px/1.7 var(--font-serif);
+    animation: rise 0.3s var(--ease-out);
+  }
+  li {
+    padding: 0 0 11px 3px;
+  }
+  li::marker {
+    color: var(--text-muted);
+    font:
+      italic 14px Georgia,
+      serif;
+  }
+  .series {
+    margin-bottom: 22px;
     font-size: 13px;
   }
-  .entry {
-    border-bottom: 1px solid var(--border-hairline);
-    padding: 18px 0;
+  #random-essay {
+    margin-top: 25px;
+    font-size: 13px;
   }
-  .entry a {
-    flex: 1;
-    min-width: 0;
-  }
-  .entry a > * {
-    flex-shrink: 0;
-  }
-  .entry h3 {
-    flex: 1;
-    min-width: 0;
-    font: 600 17px/1.75 var(--font-serif);
-    color: var(--text-primary);
-    transition: transform 0.3s;
-  }
-  .entry a:hover h3 {
-    color: var(--accent-seal);
-    transform: translateX(4px);
-  }
-  .topic {
-    min-width: 125px;
-    color: var(--accent-jade);
-  }
-  @media (max-width: 800px) {
-    .home {
-      padding-block: 16px 50px;
+  @media (max-width: 900px) {
+    .columns {
+      grid-template-columns: minmax(0, 1fr) 30%;
+      gap: 5%;
     }
-    .entry a {
-      flex-wrap: wrap;
-      gap: 5px 13px;
+    summary {
+      font-size: 16px;
+      gap: 9px;
     }
-    .entry .topic {
-      min-width: 0;
+  }
+  @media (max-width: 760px) {
+    .columns {
+      display: block;
+      padding: 24px 0 46px;
     }
-    .entry h3 {
-      flex-basis: 100%;
-      order: 1;
-    }
-    .more {
-      font-size: 14px;
-      gap: 5px;
-    }
-    .recent {
-      margin-top: 44px;
+    aside {
+      margin-top: 46px;
     }
   }
 </style>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('#random-essay');
+  button?.addEventListener('click', () => {
+    const paths: string[] = JSON.parse(button.dataset.links!);
+    location.assign(paths[Math.floor(Math.random() * paths.length)]);
+  });
+</script>

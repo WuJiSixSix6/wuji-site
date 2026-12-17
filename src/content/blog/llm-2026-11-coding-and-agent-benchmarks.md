@@ -11,8 +11,8 @@ tags:
   - API 选型
 featured: false
 pinned: false
-coverImage: study
-coverTheme: azure-void
+shortTitle: 评测编程模型时，分数能说明什么？
+excerpt: 补全一段函数、修复仓库里的问题、操作桌面，考验的是不同能力。对照几种评测，看看各自测了什么。
 ---
 
 到 2026 年底，MMLU、GSM8K 和基础 HumanEval 早已失去区分度——几乎所有主流模型都能轻松考出 90%+ 的分数。真正决定一款大模型能否胜任生产级开发的，是**真实软件仓库、多轮终端交互、桌面 GUI 操作与防污染深度推理基准**。

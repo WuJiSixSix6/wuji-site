@@ -1,0 +1,464 @@
+---
+import { ArrowLeft, ArrowRight, Expand, X } from 'lucide-astro';
+import preview from '../assets/handscroll/preview.avif';
+const images = import.meta.glob<{ default: ImageMetadata }>('../assets/handscroll/part-*.avif', {
+  eager: true,
+});
+const leaves = Object.keys(images)
+  .sort()
+  .reverse()
+  .map((key) => images[key].default);
+---
+
+<div class="front">
+  <div class="inscription">
+    <h1>无极手记</h1>
+    <div class="signature">
+      <p>算法与机器学习札记</p>
+      <svg viewBox="0 0 34 36" width="28" height="30" fill="currentColor" aria-hidden="true">
+        <path d="M1 3 4 1 31 2 33 4 32 33 30 35 2 34 1 30Z" />
+        <g stroke="var(--bg-canvas)" stroke-width="1.5" fill="none">
+          <path d="M4 5 30 5 29 32 4 31ZM6 12H15M10 8V29M6 22 10 13 15 21M14 26H19V13H23V22H20M15 8H26L21 11M25 12H28L24 27M24 16 28 26M14 29H28" />
+          <path d="M6 9H15M7 17 13 17M7 24 8 28" />
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="mount">
+    <figure>
+      <div
+        class="window"
+        role="region"
+        tabindex="0"
+        aria-label="萧云从《山水清音图》卷。左右拖动或使用方向键展读。"
+      >
+        <div
+          class="silk"
+          dir="rtl"
+          style={`background-image:url(${preview.src}); --ratio: ${leaves[0].width} / ${leaves[0].height}`}
+        >
+          {leaves.map((image, i) => (
+            <img
+              width={image.width}
+              height={image.height}
+              alt=""
+              src={i === 0 ? image.src : undefined}
+              data-paint={i === 0 ? undefined : image.src}
+              fetchpriority={i === 0 ? 'high' : 'auto'}
+              draggable="false"
+            />
+          ))}
+        </div>
+      </div>
+      <figcaption>
+        <a
+          href="https://www.clevelandart.org/art/1954.262"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="查看克利夫兰艺术博物馆藏品页"
+        >
+          清　萧云从《山水清音图》<span>1664</span>
+        </a>
+        <div class="controls">
+          <button type="button" class="back" aria-label="向左展读">
+            <ArrowLeft size={17} stroke-width={1.5} />
+          </button>
+          <input type="range" min="0" max="1000" value="1000" aria-label="画卷位置" />
+          <button type="button" class="forward" aria-label="向右展读">
+            <ArrowRight size={17} stroke-width={1.5} />
+          </button>
+          <button type="button" class="expand" aria-label="展卷" title="展卷">
+            <Expand size={15} class="open" />
+            <X size={18} class="close" />
+            <span>展卷</span>
+          </button>
+        </div>
+      </figcaption>
+    </figure>
+  </div>
+  <dialog aria-label="山水清音图"></dialog>
+</div>
+<style>
+  @font-face {
+    font-family: Masthead;
+    src: url('../assets/fonts/masthead.woff2') format('woff2');
+    font-display: swap;
+  }
+  .front {
+    --height: clamp(225px, 21.5vw, 266px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 14%;
+    align-items: start;
+  }
+  .inscription {
+    grid-area: 1/2;
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    padding: 5px 0 7px 22%;
+    align-self: start;
+    height: calc(100% - 42px);
+  }
+  h1 {
+    writing-mode: vertical-rl;
+    font:
+      400 clamp(45px, 4.8vw, 59px)/1 Masthead,
+      var(--font-calligraphy);
+    letter-spacing: 0.028em;
+    white-space: nowrap;
+    animation: ink 1s var(--ease-out);
+  }
+  @keyframes ink {
+    from {
+      clip-path: inset(0 0 85% 0);
+      opacity: 0.35;
+    }
+    to {
+      clip-path: inset(0);
+      opacity: 1;
+    }
+  }
+  .signature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-top: 6px;
+  }
+  .signature p {
+    writing-mode: vertical-rl;
+    font: 500 16px/1.5 var(--font-serif);
+    letter-spacing: 0.27em;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+  .signature svg {
+    color: #ae3824;
+    transform: rotate(-3deg);
+  }
+  .mount {
+    min-height: calc(var(--height) + 44px);
+  }
+  .window {
+    height: var(--height);
+    direction: rtl;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    background: #ded1bc;
+    scrollbar-width: none;
+    cursor: grab;
+  }
+  .window::-webkit-scrollbar {
+    display: none;
+  }
+  .window:active {
+    cursor: grabbing;
+  }
+  .silk {
+    height: 100%;
+    width: max-content;
+    display: flex;
+    background-size: 100% 100%;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  img {
+    flex: none;
+    width: auto;
+    aspect-ratio: var(--ratio);
+    max-width: none;
+    height: 100%;
+    pointer-events: none;
+  }
+  img:not([src]) {
+    opacity: 0;
+  }
+  figcaption,
+  .controls,
+  button {
+    display: flex;
+    align-items: center;
+  }
+  figcaption {
+    height: 44px;
+    justify-content: space-between;
+    font: 13px/1.4 var(--font-serif);
+    color: var(--text-muted);
+  }
+  figcaption a span {
+    font:
+      italic 14px Georgia,
+      serif;
+    margin-left: 7px;
+  }
+  button {
+    justify-content: center;
+    height: 36px;
+    min-width: 32px;
+    color: var(--text-primary);
+    transition: color 0.2s;
+  }
+  button:disabled {
+    opacity: 0.28;
+    cursor: default;
+  }
+  button:enabled:hover,
+  figcaption a:hover {
+    color: var(--accent-seal);
+  }
+  input {
+    width: clamp(90px, 13vw, 168px);
+    appearance: none;
+    height: 26px;
+    background: linear-gradient(var(--border-strong), var(--border-strong)) center/100% 1px no-repeat;
+    cursor: ew-resize;
+  }
+  input::-webkit-slider-thumb {
+    appearance: none;
+    width: 17%;
+    height: 3px;
+    background: var(--accent-seal);
+  }
+  input::-moz-range-thumb {
+    border: 0;
+    border-radius: 0;
+    width: 17%;
+    height: 3px;
+    background: var(--accent-seal);
+  }
+  .expand {
+    font: 600 13px/1 var(--font-serif);
+    margin-left: 14px;
+    gap: 7px;
+  }
+  .expand:before {
+    content: '';
+    height: 13px;
+    width: 1px;
+    background: var(--border-hairline);
+    margin-right: 12px;
+  }
+  .expand :global(.close),
+  dialog[open] .expand :global(.open) {
+    display: none;
+  }
+  dialog[open] .expand :global(.close) {
+    display: block;
+  }
+  dialog {
+    max-width: none;
+    max-height: none;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+  dialog[open] {
+    display: grid;
+    place-items: center;
+    animation: rise 0.35s var(--ease-out);
+  }
+  dialog[open] figure {
+    width: 100vw;
+  }
+  dialog[open] .window {
+    height: min(78dvh, 660px);
+  }
+  dialog[open] figcaption {
+    padding-inline: 4%;
+    height: 56px;
+  }
+  :global(html:has(.front dialog[open])) {
+    overflow: hidden;
+  }
+  @media (max-width: 960px) {
+    .front {
+      grid-template-columns: minmax(0, 1fr) 122px;
+    }
+    .inscription {
+      padding-left: 23px;
+    }
+    .signature p {
+      font-size: 14px;
+    }
+  }
+  @media (max-width: 760px) {
+    .front {
+      --height: clamp(175px, 37vw, 224px);
+      grid-template-columns: minmax(0, 1fr) 19%;
+      position: relative;
+      padding-bottom: 42px;
+    }
+    .mount {
+      min-height: var(--height);
+    }
+    .inscription {
+      height: 100%;
+      padding: 4px 0 0 15%;
+      align-items: center;
+      justify-content: space-evenly;
+    }
+    h1 {
+      font-size: clamp(33px, 6.8vw, 46px);
+    }
+    .signature {
+      margin: 0;
+    }
+    .signature p {
+      font-size: 12px;
+    }
+    .signature svg {
+      width: 21px;
+      height: 21px;
+    }
+    .mount figcaption {
+      position: absolute;
+      inset: auto 0 0;
+    }
+    figcaption {
+      font-size: 12px;
+    }
+    .expand {
+      margin-left: 6px;
+    }
+    .expand:before {
+      display: none;
+    }
+    input {
+      width: 60px;
+    }
+  }
+  @media (max-width: 530px) {
+    .front {
+      grid-template-columns: minmax(0, 1fr) 57px;
+    }
+    .inscription {
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 0 3px 10px;
+    }
+    .signature p,
+    figcaption a span {
+      display: none;
+    }
+    h1 {
+      font-size: clamp(33px, 7.4vw, 37px);
+    }
+    button {
+      min-width: 26px;
+    }
+    .expand span {
+      display: none;
+    }
+    dialog[open] figcaption {
+      padding-inline: 12px;
+    }
+    dialog[open] .window {
+      height: 56dvh;
+    }
+  }
+  @media (max-width: 355px) {
+    input {
+      width: 36px;
+    }
+  }
+</style>
+<script>
+  const mount = document.querySelector<HTMLElement>('.mount')!;
+  const figure = mount.querySelector('figure')!;
+  const dialog = document.querySelector<HTMLDialogElement>('.front dialog')!;
+  const track = figure.querySelector<HTMLElement>('.window')!;
+  const slider = figure.querySelector('input')!;
+  const back = figure.querySelector<HTMLButtonElement>('.back')!;
+  const forward = figure.querySelector<HTMLButtonElement>('.forward')!;
+  const expand = figure.querySelector<HTMLButtonElement>('.expand')!;
+  const motion = matchMedia('(prefers-reduced-motion:reduce)');
+  const extent = () => track.scrollWidth - track.clientWidth;
+  // A Chinese handscroll opens on the right. RTL scrollLeft runs from 0 to -extent.
+  const position = () => Math.max(0, Math.min(1, 1 + track.scrollLeft / Math.max(1, extent())));
+  function sync() {
+    slider.value = String(Math.round(position() * 1000));
+    back.disabled = track.scrollLeft <= -extent() + 1;
+    forward.disabled = track.scrollLeft >= -1;
+  }
+  function moveTo(fraction: number) {
+    track.scrollLeft = (fraction - 1) * extent();
+    sync();
+  }
+  function page(direction: number) {
+    track.scrollBy({
+      left: direction * track.clientWidth * 0.8,
+      behavior: motion.matches ? 'instant' : 'smooth',
+    });
+  }
+  track.addEventListener('scroll', sync, { passive: true });
+  back.addEventListener('click', () => page(-1));
+  forward.addEventListener('click', () => page(1));
+  slider.addEventListener('input', () => moveTo(slider.valueAsNumber / 1000));
+  track.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      page(e.key === 'ArrowLeft' ? -1 : 1);
+    }
+  });
+  let start = 0;
+  track.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    track.setPointerCapture(e.pointerId);
+    start = track.scrollLeft + e.clientX;
+  });
+  track.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'mouse' && track.hasPointerCapture(e.pointerId))
+      track.scrollLeft = start - e.clientX;
+  });
+  function zoom(open: boolean) {
+    const center = (track.clientWidth / 2 - track.scrollLeft) / track.scrollWidth;
+    const atStart = forward.disabled;
+    const atEnd = back.disabled;
+    if (open) {
+      dialog.append(figure);
+      dialog.showModal();
+    } else {
+      mount.append(figure);
+      dialog.close();
+    }
+    track.scrollLeft = atStart
+      ? 0
+      : atEnd
+        ? -extent()
+        : track.clientWidth / 2 - center * track.scrollWidth;
+    const label = open ? '收卷' : '展卷';
+    expand.setAttribute('aria-label', label);
+    expand.title = label;
+    expand.querySelector('span')!.textContent = label;
+    if (open) track.focus({ preventScroll: true });
+    else expand.focus({ preventScroll: true });
+    sync();
+  }
+  expand.addEventListener('click', () => zoom(!dialog.open));
+  dialog.addEventListener('cancel', (e) => {
+    e.preventDefault();
+    zoom(false);
+  });
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) zoom(false);
+  });
+  const near = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const leaf = entry.target as HTMLImageElement;
+        leaf.src = leaf.dataset.paint!;
+        near.unobserve(leaf);
+      }
+    },
+    { root: track, rootMargin: '0px 12%' },
+  );
+  track.querySelectorAll('img[data-paint]').forEach((img) => near.observe(img));
+  new ResizeObserver(sync).observe(track);
+  sync();
+</script>

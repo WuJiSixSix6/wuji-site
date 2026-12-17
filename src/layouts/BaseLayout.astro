@@ -9,15 +9,9 @@ interface Props {
   title?: string;
   description?: string;
   ogType?: 'website' | 'article';
-  landscape?: boolean;
 }
 
-const {
-  title = SITE.title,
-  description = SITE.heroSubtitle,
-  ogType = 'website',
-  landscape = false,
-} = Astro.props;
+const { title = SITE.title, description = SITE.heroSubtitle, ogType = 'website' } = Astro.props;
 const pageTitle = title === SITE.title ? title : `${title} | ${SITE.shortTitle}`;
 ---
 
@@ -42,12 +36,12 @@ const pageTitle = title === SITE.title ? title : `${title} | ${SITE.shortTitle}`
       } catch {}
     </script>
   </head>
-  <body class:list={['flex flex-col min-h-screen', { landscape }]}>
+  <body class="flex flex-col min-h-screen">
     <a class="skip" href="#main">
       跳到正文
     </a>
     <Navbar />
-    <main class:list={['flex-1', { 'pt-24': !landscape }]} id="main">
+    <main class="flex-1" id="main">
       <slot />
     </main>
     <Footer />

@@ -54,7 +54,7 @@ const { tagName, posts, allTags } = Astro.props;
       }
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="post-grid list-view">
       {posts.map((post) => <PostCard post={post} />)}
     </div>
   </section>

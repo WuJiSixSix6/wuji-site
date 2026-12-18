@@ -4,11 +4,11 @@
 
 ## 执行边界
 
-- 构建插件按代码块语言和正文 SHA-256 匹配 [examples.json](examples.json)。未匹配的代码块只能复制。按钮传入摘要，Worker 只能选择 [integrity.json](integrity.json) 里已有的模块和函数编号。修改页面代码文本不影响执行内容。
-- Worker 首次收信后停止接收消息。静态模块须同源，禁止重定向，取回后先校验 SHA-256。用量上限按解压后的字节计算。摘要用于检查构建一致性，部署链和提供页面的站点仍须可信。
+- 构建插件按代码块语言和正文 SHA-256 匹配 [examples.json](examples.json)。未匹配的代码块只能复制。运行前页面重新核对显示代码的摘要，不匹配时立即取消。按钮只传入摘要，Worker 只能选择 [integrity.json](integrity.json) 里已有的模块和函数编号。修改页面代码文本不影响执行内容。
+- Worker 只接受一次固定示例摘要。模块验证成功后，页面先启动两秒超时计时器，再发出启动确认。如果确认错误或两秒内没有收到确认，Worker 直接退出。静态模块须同源，禁止重定向，取回后先校验 SHA-256。用量上限按解压后的字节计算。摘要用于检查构建一致性，部署链和提供页面的站点仍须可信。
 - 三个模块均无宿主导入。程序无法借助运行器访问网络、文件、环境变量、系统命令、DOM 或浏览器存储。WASI 文件操作和退出函数变成陷阱，时钟固定为零。详细原理见 [WebAssembly 安全模型](https://webassembly.org/docs/security/)。
 - 每个任务独占一份非共享的 [Wasm 线性内存](https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Memory/Memory)。正常返回或可捕获的错误路径先清零该内存，主页面收到结果后先[终止 Worker](https://developer.mozilla.org/en-US/docs/Web/API/Worker/terminate)，再显示结果。停止、超时、切到后台或离开页面时直接终止，不复用实例。强制终止时无法保证执行清零回调。浏览器决定物理内存回收时间。静态模块文件可以被 HTTP 缓存。
-- 使用 [Web Locks](https://developer.mozilla.org/en-US/docs/Web/API/Web_Locks_API) 在同源、同一存储分区内跨标签互斥。已有任务时拒绝新任务，不排队。缺少所需浏览器功能时不运行。不同访客的计算彼此独立，正常静态文件请求仍消耗带宽。
+- 使用 [Web Locks](https://developer.mozilla.org/en-US/docs/Web/API/Web_Locks_API) 在同源、同一存储分区内跨标签互斥。页面和[工作线程](https://developer.mozilla.org/en-US/docs/Web/API/WorkerNavigator/locks)各自获取一把独占锁，均使用 [ifAvailable](https://developer.mozilla.org/en-US/docs/Web/API/LockManager/request) 拒绝排队。执行锁涵盖模块下载、启动确认、执行及内存清零。缺少所需浏览器功能时不运行。不同访客的计算彼此独立，正常静态文件请求仍消耗带宽。
 - 读者控制自己的浏览器，本站无法限制其自行打开开发者工具运行其他程序。这里的边界保护本站执行通道，不承诺浏览器引擎不存在漏洞。
 
 | 项目 | 上限与处理 |
@@ -51,4 +51,4 @@ npm run build
 python3 runner/compare.py
 ```
 
-编译器与 Python 的版本可能影响二进制摘要。提交前复核生成的变更和[第三方许可](../public/example-licenses.txt)。浏览器功能验证应覆盖点击执行、双标签竞争、停止、离开页面、损坏的下载和模拟超时。
+编译器与 Python 的版本可能影响二进制摘要。提交前复核生成的变更和[第三方许可](../public/example-licenses.txt)。发布前自动执行 `npm run test:browser`。本地可在 `npm run build` 后用已安装的 Chrome 运行同一套测试。Playwright 拦截网络请求，只从 dist 提供文件。测试覆盖全部已审核示例、显示内容不匹配、无效编号、缺失启动确认、跨标签与工作线程竞争、停止、损坏或过大的模块、超时、页面离开及失败后重试。

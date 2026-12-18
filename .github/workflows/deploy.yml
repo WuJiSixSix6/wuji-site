@@ -28,6 +28,10 @@ jobs:
       - name: Build static site
         run: npm run build
 
+      - name: Verify isolated examples in Chrome
+        timeout-minutes: 2
+        run: npm run test:browser
+
       - name: Deploy to Cloud Server via rsync
         env:
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}

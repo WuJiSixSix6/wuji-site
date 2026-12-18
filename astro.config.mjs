@@ -24,7 +24,7 @@ export default defineConfig({
           rehypeKatex,
           {
             strict: false,
-            trust: true,
+            trust: false,
           },
         ],
         rehypeCodeChrome,

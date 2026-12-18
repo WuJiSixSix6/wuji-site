@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "test:examples": "node runner/check.mjs",
+    "test:browser": "node runner/browser.mjs",
     "build": "npm run test:examples && astro build && node scripts/precompress.mjs",
     "preview": "astro preview",
     "astro": "astro"
@@ -25,9 +26,20 @@
     "tailwindcss": "^4.3.5",
     "unist-util-visit": "^5.2.0"
   },
+  "overrides": {
+    "rehype-katex": {
+      "katex": "$katex"
+    },
+    "micromark-extension-math": {
+      "katex": "$katex"
+    },
+    "svgo": {
+      "css-what": "8.1.0"
+    }
+  },
   "devDependencies": {
-    "@tailwindcss/typography": "^0.5.20",
     "@types/node": "^26.6.6",
+    "playwright-core": "1.62.1",
     "typescript": "^7.0.2",
     "wabt": "1.0.39"
   }

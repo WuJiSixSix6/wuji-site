@@ -1,0 +1,436 @@
+---
+import type { Demo } from '../../data/algorithms/scene';
+import { Play, Pause, RotateCcw, ChevronLeft, ChevronRight } from 'lucide-astro';
+
+interface Props {
+  demos: Demo[];
+}
+const { demos } = Astro.props;
+---
+
+<section class="player" id="demo" aria-label="原理动画" data-demos={JSON.stringify(demos)}>
+  <div class="head">
+    <span>原理动画</span>
+    <strong data-title class:list={{ 'sr-only': demos.length > 1 }}>{demos[0].title}</strong>
+    <output data-counter></output>
+  </div>
+  {
+    demos.length > 1 && (
+      <div class="choices" role="group" aria-label="选择演示">
+        {demos.map((demo, index) => (
+          <button type="button" aria-pressed={index === 0} data-index={index}>
+            {demo.title}
+          </button>
+        ))}
+      </div>
+    )
+  }
+  <svg class="diagram" viewBox="0 0 480 192" aria-label={demos[0].title} role="img">
+    <defs>
+      {
+        ['ink', 'done', 'hot'].map((tone) => (
+          <marker
+            id={'tip-' + tone}
+            markerWidth="8"
+            markerHeight="8"
+            refX="7"
+            refY="4"
+            orient="auto"
+            markerUnits="userSpaceOnUse"
+          >
+            <path d="M0 0 L8 4 L0 8Z" fill={'var(--' + tone + ')'} />
+          </marker>
+        ))
+      }
+    </defs>
+    <g data-edges></g>
+    <g data-items></g>
+  </svg>
+  <div class="info">
+    <div data-note aria-live="polite" aria-atomic="true">{demos[0].frames[0].note}</div>
+    <input type="range" min="0" max={demos[0].frames.length - 1} value="0" step="1" aria-label="动画进度" />
+    <div class="buttons">
+      <button type="button" data-action="reset" title="重置" aria-label="重置"><RotateCcw size={16} /></button>
+      <button type="button" data-action="prev"><ChevronLeft size={16} />上一步</button>
+      <button type="button" data-action="play">
+        <Play class="start" size={14} /><Pause class="stop" size={14} /><span>播放</span>
+      </button>
+      <button type="button" data-action="next">下一步<ChevronRight size={16} /></button>
+      <select aria-label="播放速度">
+        <option value="3200">0.5×</option>
+        <option value="1600" selected>1×</option>
+        <option value="800">2×</option>
+      </select>
+    </div>
+  </div>
+  <noscript>启用 JavaScript 可播放逐步演示，正文有对应的手算过程。</noscript>
+</section>
+
+<script>
+  import type { Demo } from '../../data/algorithms/scene';
+
+  function setup(host: HTMLElement) {
+    const demos: Demo[] = JSON.parse(host.dataset.demos!);
+    const get = <T extends Element>(s: string) => host.querySelector<T>(s)!;
+    const diagram = get<SVGSVGElement>('.diagram');
+    const edges = get<SVGGElement>('[data-edges]');
+    const items = get<SVGGElement>('[data-items]');
+    const slider = get<HTMLInputElement>('input');
+    const speed = get<HTMLSelectElement>('select');
+    const buttons = host.querySelectorAll<HTMLButtonElement>('[data-index]');
+    const prev = get<HTMLButtonElement>('[data-action="prev"]');
+    const next = get<HTMLButtonElement>('[data-action="next"]');
+    const play = get<HTMLButtonElement>('[data-action="play"]');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const nodes = new Map<string, SVGGElement>();
+    let demo = demos[0],
+      step = 0;
+    let timer: number | undefined;
+
+    function svg<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, string | number> = {}) {
+      const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, String(value));
+      return node;
+    }
+
+    function show(at: number) {
+      const last = demo.frames.length - 1;
+      step = Math.max(0, Math.min(at, last));
+      const frame = demo.frames[step];
+      edges.replaceChildren();
+      for (const edge of frame.edges) {
+        const [x1, y1] = edge.from,
+          [x2, y2] = edge.to;
+        const link = svg('line', { x1, y1, x2, y2, class: edge.tone });
+        if (edge.arrow) link.setAttribute('marker-end', 'url(#tip-' + edge.tone + ')');
+        edges.append(link);
+        if (edge.label) {
+          const t = svg('text', { x: (x1 + x2) / 2, y: (y1 + y2) / 2, class: 'edge-text' });
+          t.textContent = edge.label;
+          edges.append(t);
+        }
+      }
+      const visible = new Set(frame.items.map((i) => i.id));
+      for (const [id, node] of nodes) {
+        if (!visible.has(id)) {
+          node.remove();
+          nodes.delete(id);
+        }
+      }
+      for (const cell of frame.items) {
+        const { id, x, y, w, h, label, kind, tone } = cell;
+        let group = nodes.get(id);
+        const isNew = !group;
+        if (!group) {
+          group = svg('g');
+          if (kind !== 'label') group.append(svg('rect'));
+          group.append(svg('text'));
+          items.append(group);
+          nodes.set(id, group);
+        }
+        group.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+        group.setAttribute('class', kind + ' ' + tone);
+        const rect = group.querySelector('rect');
+        if (rect) {
+          for (const [k, v] of Object.entries({
+            x: -w / 2,
+            y: -h / 2,
+            width: w,
+            height: h,
+            rx: kind === 'node' ? w / 2 : 4,
+          }))
+            rect.setAttribute(k, String(v));
+        }
+        const text = group.querySelector('text')!;
+        text.setAttribute('y', kind === 'bar' ? String(-h / 2 - 14) : '1');
+        text.style.fontSize = (kind === 'label' ? 16 : label.length > 3 ? 14 : 18) + 'px';
+        if (text.textContent !== label) {
+          text.textContent = label;
+          if (!isNew && !reduced.matches) text.animate([{ opacity: 0.4 }, { opacity: 1 }], { duration: 260 });
+        }
+      }
+      get('[data-note]').textContent = frame.note;
+      get('[data-counter]').textContent = step + 1 + ' / ' + (last + 1);
+      slider.max = String(last);
+      slider.value = String(step);
+      slider.setAttribute('aria-valuetext', '第 ' + (step + 1) + ' 步，共 ' + (last + 1) + ' 步');
+      prev.disabled = step === 0;
+      next.disabled = step === last;
+      if (step === last) pause();
+    }
+    function pause() {
+      window.clearInterval(timer);
+      timer = undefined;
+      play.classList.remove('playing');
+      play.querySelector('span')!.textContent = next.disabled ? '重播' : '播放';
+    }
+    function start() {
+      if (next.disabled) show(0);
+      pause();
+      play.classList.add('playing');
+      play.querySelector('span')!.textContent = '暂停';
+      timer = window.setInterval(() => show(step + 1), Number(speed.value));
+    }
+    function seek(at: number) {
+      show(at);
+      pause();
+    }
+    function selectDemo(index: number) {
+      buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === index)));
+      demo = demos[index];
+      diagram.setAttribute('aria-label', demo.title);
+      get('[data-title]').textContent = demo.title;
+      nodes.clear();
+      items.replaceChildren();
+      seek(0);
+    }
+    buttons.forEach((btn, i) => btn.addEventListener('click', () => selectDemo(i)));
+    prev.addEventListener('click', () => seek(step - 1));
+    next.addEventListener('click', () => seek(step + 1));
+    get('[data-action="reset"]').addEventListener('click', () => seek(0));
+    play.addEventListener('click', () => (timer === undefined ? start() : pause()));
+    speed.addEventListener('change', () => {
+      if (timer !== undefined) start();
+    });
+    slider.addEventListener('input', () => seek(slider.valueAsNumber));
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) pause();
+    });
+    window.addEventListener('pagehide', pause);
+    const requested = new URLSearchParams(location.search).get('demo');
+    selectDemo(Math.max(0, demos.findIndex((d) => d.title === requested)));
+  }
+  document.querySelectorAll<HTMLElement>('[data-demos]').forEach(setup);
+</script>
+
+<style>
+  .player {
+    --hot: var(--accent-seal);
+    --done: var(--accent-jade);
+    --ink: var(--text-muted);
+    margin-bottom: 26px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    background: var(--bg-surface);
+    scroll-margin-top: 94px;
+    color: var(--text-primary);
+  }
+  .head,
+  .choices,
+  .buttons,
+  button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .head {
+    padding: 16px 20px 12px;
+  }
+  .head span {
+    border: 1px solid var(--hot);
+    color: var(--hot);
+    border-radius: 3px;
+    padding: 2px 6px;
+    font: 600 12px var(--font-serif);
+    white-space: nowrap;
+  }
+  .head strong {
+    font: 700 17px/1.5 var(--font-serif);
+  }
+  output {
+    margin-left: auto;
+    color: var(--text-muted);
+    font: 13px var(--font-mono);
+    white-space: nowrap;
+  }
+  .choices {
+    padding: 0 20px 8px;
+    flex-wrap: wrap;
+  }
+  .choices button {
+    border: 0;
+    padding: 0 3px;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+  }
+  .choices [aria-pressed='true'] {
+    color: var(--hot);
+    border-color: var(--hot);
+  }
+  .diagram {
+    width: 100%;
+    max-height: 260px;
+    display: block;
+    margin: 0 auto;
+    background: radial-gradient(var(--border-hairline) 0.75px, transparent 0.8px) center/14px 14px;
+  }
+  .diagram :global(text) {
+    text-anchor: middle;
+    dominant-baseline: central;
+    font: 600 16px var(--font-sans);
+    fill: var(--text-primary);
+  }
+  .diagram :global(line) {
+    stroke: var(--border-strong);
+    stroke-width: 2.1;
+  }
+  .diagram :global(line.hot) {
+    stroke: var(--hot);
+    stroke-width: 3;
+    stroke-dasharray: 7 4;
+  }
+  .player:has(.playing) .diagram :global(line.hot) {
+    animation: flow 1.1s linear infinite;
+  }
+  .diagram :global(line.done) {
+    stroke: var(--done);
+  }
+  .diagram :global(.edge-text) {
+    paint-order: stroke;
+    stroke: var(--bg-surface);
+    stroke-width: 7;
+  }
+  .diagram :global([data-items] g) {
+    transition: transform 0.45s var(--ease-out);
+  }
+  .diagram :global(rect) {
+    stroke: var(--border-strong);
+    fill: var(--bg-surface);
+    transition:
+      fill 0.32s,
+      stroke 0.32s;
+  }
+  .diagram :global(.bar rect) {
+    fill: var(--bg-elevated);
+  }
+  .diagram :global(.muted rect) {
+    fill: var(--bg-elevated);
+    stroke: transparent;
+  }
+  .diagram :global(.muted text) {
+    fill: var(--text-muted);
+  }
+  .diagram :global(.done rect) {
+    fill: var(--accent-jade-soft);
+    stroke: var(--done);
+    stroke-width: 1.8;
+  }
+  .diagram :global(.done text) {
+    fill: var(--done);
+  }
+  .diagram :global(.hot rect) {
+    fill: var(--hot);
+    stroke: var(--hot);
+  }
+  .diagram :global(.hot text) {
+    fill: var(--bg-surface);
+  }
+  .diagram :global(.hot.label text),
+  .diagram :global(.hot.bar text) {
+    fill: var(--hot);
+  }
+  .diagram :global(.label text) {
+    font-weight: 500;
+  }
+  .info {
+    padding: 12px 20px 15px;
+  }
+  [data-note] {
+    min-height: 3.5em;
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--text-secondary);
+  }
+  input {
+    width: 100%;
+    height: 26px;
+    accent-color: var(--hot);
+    cursor: pointer;
+    display: block;
+    margin: 6px 0;
+  }
+  .buttons {
+    justify-content: center;
+  }
+  button,
+  select {
+    min-height: 36px;
+    border: 1px solid var(--border-hairline);
+    border-radius: 5px;
+    font-size: 14px;
+    padding: 5px 11px;
+    gap: 4px;
+  }
+  button:hover:not(:disabled) {
+    border-color: var(--hot);
+  }
+  button:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  [data-action='play'] {
+    background: var(--ink-primary);
+    color: var(--bg-canvas);
+    min-width: 76px;
+    justify-content: center;
+  }
+  [data-action='reset'] {
+    margin-right: auto;
+  }
+  select {
+    margin-left: auto;
+    padding: 4px;
+  }
+  .playing :global(.start),
+  button:not(.playing) :global(.stop) {
+    display: none;
+  }
+  @keyframes flow {
+    to {
+      stroke-dashoffset: -22;
+    }
+  }
+  @media (max-width: 520px) {
+    .head {
+      padding: 12px;
+      gap: 7px;
+    }
+    .head strong {
+      font-size: 15px;
+    }
+    .choices {
+      padding: 0 12px 6px;
+    }
+    .buttons {
+      gap: 4px;
+    }
+    .buttons button,
+    .buttons select {
+      min-height: 40px;
+    }
+    button,
+    select {
+      font-size: 13px;
+      padding: 4px 6px;
+    }
+    .buttons button:not([data-action='reset']) :global(svg) {
+      display: none;
+    }
+    [data-action='play'] {
+      min-width: 46px;
+    }
+    .info {
+      padding: 10px;
+    }
+    [data-note] {
+      font-size: 14px;
+      min-height: 5.25em;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .diagram :global(*) {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>

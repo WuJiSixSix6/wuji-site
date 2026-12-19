@@ -10,6 +10,7 @@ export const GET: APIRoute = async () => {
       .replace(/```[\s\S]*?```/g, ' ')
       .replace(/\$\$[\s\S]*?\$\$/g, ' ')
       .replace(/::(bilibili|youtube|video)\[[^\]]*\](?:\{[^}]*\})?/gi, ' ')
+      .replace(/<\/?a\b[^>]*>/gi, ' ')
       .replace(/[#>*_`~\[\]()]/g, ' ')
       .replace(/\s+/g, ' ')
       .trim();

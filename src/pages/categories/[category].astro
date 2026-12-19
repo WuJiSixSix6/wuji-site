@@ -19,6 +19,9 @@ export async function getStaticPaths() {
 
 const { categoryName, posts, allCategories } = Astro.props;
 const meta = getCategoryMeta(categoryName);
+const orderedPosts = meta.oldestFirst
+  ? posts.slice().sort((a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf())
+  : posts;
 ---
 
 <BaseLayout title={`专题：${categoryName}`} description={meta.desc}>
@@ -63,7 +66,7 @@ const meta = getCategoryMeta(categoryName);
     </div>
 
     <div class="post-grid list-view">
-      {posts.map((post) => <PostCard post={post} />)}
+      {orderedPosts.map((post) => <PostCard post={post} />)}
     </div>
   </section>
 </BaseLayout>

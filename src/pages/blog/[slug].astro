@@ -9,6 +9,8 @@ import TableOfContents from '../../components/TableOfContents.astro';
 import ReadingProgress from '../../components/ReadingProgress.astro';
 import PostCard from '../../components/PostCard.astro';
 import ArticleSealStamp from '../../components/ArticleSealStamp.astro';
+import AlgorithmPlayer from '../../components/articles/AlgorithmPlayer.astro';
+import { demosFor } from '../../data/algorithms';
 import { SITE } from '../../data/site';
 import { getChronologicalPosts, computePostMeta, formatDateCN, getRelatedPosts } from '../../utils/blog';
 
@@ -34,6 +36,8 @@ const headings = rawHeadings.map((heading, i) => ({
 const { wordCount, readingMinutes } = computePostMeta(post.body);
 const headline = post.data.shortTitle ?? post.data.title;
 const relatedPosts = getRelatedPosts(post, allPosts, 2);
+const demos = demosFor(post.id);
+if (demos.length) headings.unshift({ depth: 2, slug: 'demo', text: '原理动画' });
 ---
 
 <BaseLayout title={post.data.title} description={post.data.summary} ogType="article">
@@ -91,6 +95,7 @@ const relatedPosts = getRelatedPosts(post, allPosts, 2);
     <div class="reading-layout">
       <TableOfContents headings={headings} />
       <div class="min-w-0">
+        {demos.length > 0 && <AlgorithmPlayer demos={demos} />}
         <!-- Rendered Markdown / MDX Prose -->
         <div class="wuji-prose">
           <Content />

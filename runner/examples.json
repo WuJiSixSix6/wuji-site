@@ -102,5 +102,1152 @@
     "sha256": "d0905c532dec68a22c1fecb1beaddc5c2bc443659fb8e781f7ba284bfdb874e2",
     "label": "GQA · 2 个查询头 · 1 个缓存头 · 4 + 3 个词元",
     "fixture": "cache"
+  },
+  {
+    "post": "dsa-01-prefix-sums",
+    "lang": "python",
+    "slot": 9,
+    "sha256": "6898fbce58ad75170379fa0d5c234682bb0c5da891ea657c6c9db8664dcc632e",
+    "label": "输出累计金额，再查询下标 1 到 3 的总和",
+    "fixture": "p = prefix_sums([4, -2, 3, 1])\nprint(p)\nprint(range_sum(p, 1, 4))",
+    "requires": [],
+    "expected": "[0, 4, 2, 5, 6]\n2"
+  },
+  {
+    "post": "dsa-01-prefix-sums",
+    "lang": "python",
+    "slot": 10,
+    "sha256": "757417f4f5b961848afe0ecf5c855b423ff459cc21f1e9dbe8591af05a0fd084",
+    "label": "LeetCode 303 · 区域和检索 - 数组不可变",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "2 4"
+  },
+  {
+    "post": "dsa-01-prefix-sums",
+    "lang": "python",
+    "slot": 11,
+    "sha256": "58b7a7aa9ff0da7e48aec565244e765db08c7df0b00f022d40c177ab0bd1aa1c",
+    "label": "LeetCode 560 · 和为 K 的子数组",
+    "fixture": "",
+    "requires": [],
+    "expected": "5\n3"
+  },
+  {
+    "post": "dsa-02-sliding-window",
+    "lang": "python",
+    "slot": 12,
+    "sha256": "8874782c14df8a356453fd7746f616fa54e13cb8bb5a01a7b4a23aadb7ba3157",
+    "label": "依次输出至多含两种水果的最长后缀区间",
+    "fixture": "print(list(windows_at_most([1, 2, 1, 3, 3], 2)))",
+    "requires": [],
+    "expected": "[(0, 1), (0, 2), (0, 3), (2, 4), (2, 5)]"
+  },
+  {
+    "post": "dsa-02-sliding-window",
+    "lang": "python",
+    "slot": 13,
+    "sha256": "d8ba1870454eebef04a9303bcf216fbc80c4fe02bab9613521f62222b2342a48",
+    "label": "LeetCode 904 · 水果成篮",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "3"
+  },
+  {
+    "post": "dsa-02-sliding-window",
+    "lang": "python",
+    "slot": 14,
+    "sha256": "7da44f1764b945b69b9738e46b5184ac508173d394b8a42c66ae778e64cbef35",
+    "label": "LeetCode 992 · K 个不同整数的子数组",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "5\n6"
+  },
+  {
+    "post": "dsa-03-monotonic-stack",
+    "lang": "python",
+    "slot": 15,
+    "sha256": "68c94d83194ac12660bc63c7c7299729fe591544e888c8d5a4797ff80d386386",
+    "label": "输出下一个更大元素的下标，找不到时返回 −1",
+    "fixture": "print(next_greater([60, 58, 56, 59, 60]))",
+    "requires": [],
+    "expected": "[-1, 3, 3, 4, -1]"
+  },
+  {
+    "post": "dsa-03-monotonic-stack",
+    "lang": "python",
+    "slot": 16,
+    "sha256": "5311bfb6754f2f93f36d8ad1143aaed6e2a6f2a4527f2849210781d452db942a",
+    "label": "LeetCode 739 · 每日温度",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "[0, 2, 1, 1, 0]"
+  },
+  {
+    "post": "dsa-03-monotonic-stack",
+    "lang": "python",
+    "slot": 17,
+    "sha256": "05dd32c5ae2330101b7d90aa29bee344fc451e14a3de69e602d47813747e75ff",
+    "label": "LeetCode 503 · 下一个更大元素 II",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "[-1, 4, 5, 5]\n[-1, 0, -1]"
+  },
+  {
+    "post": "dsa-04-binary-search",
+    "lang": "python",
+    "slot": 18,
+    "sha256": "4b6c43e4d2e1eaf9ec7b91220edcbf711b7778ad4811b3e2697d417ffb1e6cd5",
+    "label": "查找第一个大于 10 的数的下标",
+    "fixture": "a = [7, 10, 10, 10, 14]\nprint(first_true(0, len(a), lambda i: a[i] > 10))",
+    "requires": [],
+    "expected": "4"
+  },
+  {
+    "post": "dsa-04-binary-search",
+    "lang": "python",
+    "slot": 19,
+    "sha256": "a684a38967af266449495eaca7c211ceeaac7af8e8c95bc01f8de260374c3e8b",
+    "label": "LeetCode 34 · 在排序数组中查找元素的第一个和最后一个位置",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "[1, 3]\n[-1, -1]"
+  },
+  {
+    "post": "dsa-04-binary-search",
+    "lang": "python",
+    "slot": 20,
+    "sha256": "ee0268028330ea44d7634f71b7622854b324a120c8e0cb055ad4801df7f8e1e0",
+    "label": "LeetCode 1011 · 在 D 天内送达包裹的能力",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "6\n9"
+  },
+  {
+    "post": "dsa-05-bfs",
+    "lang": "python",
+    "slot": 21,
+    "sha256": "ceaa643797742aed555fc2f00e327bf3f5fcfbe8987b94d8e6d6fbf662e23bbf",
+    "label": "从左上角出发，输出到右下角的最短步数",
+    "fixture": "grid = [[0, 1, 1], [1, 1, 1]]\nd = bfs([(0, 0)], lambda p: adjacent(grid, p[0], p[1]))\nprint(d[(1, 2)])",
+    "requires": [],
+    "expected": "3"
+  },
+  {
+    "post": "dsa-05-bfs",
+    "lang": "python",
+    "slot": 22,
+    "sha256": "95072558bf69c9f6e378b001f23b9d7a13ebb31a0049b1b7d2e77acdc04b5e35",
+    "label": "LeetCode 542 · 01 矩阵",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "[[0, 1, 2], [1, 2, 3]]"
+  },
+  {
+    "post": "dsa-05-bfs",
+    "lang": "python",
+    "slot": 23,
+    "sha256": "c598f3d87e135d63f4dd8c45e1d7e7cd40548546e5e62bdb92c3b4349d73276d",
+    "label": "LeetCode 1293 · 网格中的最短路径",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "5\n-1"
+  },
+  {
+    "post": "dsa-06-union-find",
+    "lang": "python",
+    "slot": 24,
+    "sha256": "268aeda19c1eb2a1afe0374af0bba46ba307857b9d62338f4bf2748c531d04fa",
+    "label": "依次合并两组，输出合并前后的组数和连通性",
+    "fixture": "uf = DSU(4)\nuf.union(0, 1)\nuf.union(2, 3)\nprint(uf.count, uf.find(0) == uf.find(3))\nuf.union(1, 2)\nprint(uf.count, uf.find(0) == uf.find(3))",
+    "requires": [],
+    "expected": "2 False\n1 True"
+  },
+  {
+    "post": "dsa-06-union-find",
+    "lang": "python",
+    "slot": 25,
+    "sha256": "b41590f4c0320951cb587665fdaa9aaaeccc474ec4e41872e2b9991e7b31ee9a",
+    "label": "LeetCode 684 · 冗余连接",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "[1, 4]"
+  },
+  {
+    "post": "dsa-06-union-find",
+    "lang": "python",
+    "slot": 26,
+    "sha256": "d16eb10741da62173891773996f2571858d623c65df253beeeec756c66f9fe0c",
+    "label": "洛谷 P3366 最小生成树",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "6\norz"
+  },
+  {
+    "post": "dsa-07-dijkstra",
+    "lang": "python",
+    "slot": 27,
+    "sha256": "66a9531fac2d8e72ec7196fd04dc30f88b8c1e3242f58898fd4bc4c0171fde57",
+    "label": "从 0 出发，计算到四个节点的最短距离",
+    "fixture": "g = [[(1, 9), (2, 1)], [(3, 4)], [(1, 2)], []]\nprint(dijkstra(g, 0))",
+    "requires": [],
+    "expected": "[0, 3, 1, 7]"
+  },
+  {
+    "post": "dsa-07-dijkstra",
+    "lang": "python",
+    "slot": 28,
+    "sha256": "8f906791d98e6396e6154d87fd2d8b9554f2d873db1dc101c67879aa47df58c3",
+    "label": "LeetCode 743 · 网络延迟时间",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "7\n-1"
+  },
+  {
+    "post": "dsa-07-dijkstra",
+    "lang": "python",
+    "slot": 29,
+    "sha256": "6319a243c264ccb9bde443ea98c59814b9790dc8edd1c03ddfdfec6dd987c4c4",
+    "label": "洛谷 P4568 飞行路线",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "1"
+  },
+  {
+    "post": "dsa-08-knapsack",
+    "lang": "python",
+    "slot": 30,
+    "sha256": "64750692deb1a2b2a8cba98d2ca18e2366aa54f351d2b603b3dac94ac950082a",
+    "label": "容量 4，重量 2，价值 3，比较单件和无限件",
+    "fixture": "print(knapsack([(2, 3)], 4))\nprint(knapsack([(2, 3)], 4, repeat=True))",
+    "requires": [],
+    "expected": "3\n6"
+  },
+  {
+    "post": "dsa-08-knapsack",
+    "lang": "python",
+    "slot": 31,
+    "sha256": "2915f4cb44b44190e5f2ced25c2e7797cd88254d67bfd23779d1e9be27f58c81",
+    "label": "洛谷 P1048 采药",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "7\n3"
+  },
+  {
+    "post": "dsa-08-knapsack",
+    "lang": "python",
+    "slot": 32,
+    "sha256": "bfb6dd6bad7996f491c6e6c01f2249a0db05c6043bf7ae501d797d44534124ea",
+    "label": "LeetCode 322 · 零钱兑换",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "2\n-1\n0"
+  },
+  {
+    "post": "dsa-09-fenwick",
+    "lang": "python",
+    "slot": 33,
+    "sha256": "0364bf7a690eb3961981726dfbb4374e133142285a3b2600e7794de99f6837ea",
+    "label": "输出第 5 项加 8 前后的前七项之和",
+    "fixture": "bit = Fenwick(8)\nfor i in range(8):\n    bit.add(i, i+1)\nprint(bit.prefix(7))\nbit.add(4, 8)\nprint(bit.prefix(7))",
+    "requires": [],
+    "expected": "28\n36"
+  },
+  {
+    "post": "dsa-09-fenwick",
+    "lang": "python",
+    "slot": 34,
+    "sha256": "e3ad026ae3dc8b4202adba1ebab7ab4058a4cbbaae30d3b47a8b445f74948ba0",
+    "label": "LeetCode 307 · 区域和检索 - 数组可修改",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "2\n9"
+  },
+  {
+    "post": "dsa-09-fenwick",
+    "lang": "python",
+    "slot": 35,
+    "sha256": "c5088137add1e3c16f8f9304919c3fd26bfe9734fc854660c5d09cd684ed471b",
+    "label": "洛谷 P1908 逆序对",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "4\n0"
+  },
+  {
+    "post": "dsa-10-segment-tree",
+    "lang": "python",
+    "slot": 36,
+    "sha256": "d8f48bdccf7bb3d473c7943966a013c3a31260cb1b010f17381f007161904123",
+    "label": "八格各加 3，查询左半区间，右半再各加 2 后查总和",
+    "fixture": "tree = RangeTree(8)\ntree.add(0, 8, 3)\nprint(tree.query(0, 4))\ntree.add(4, 8, 2)\nprint(tree.query(0, 8))",
+    "requires": [],
+    "expected": "12\n32"
+  },
+  {
+    "post": "dsa-10-segment-tree",
+    "lang": "python",
+    "slot": 37,
+    "sha256": "25ee2b8ae1a699dcdcebadbf56f71950023ec545a2a2e9605a1004f558d474e9",
+    "label": "洛谷 P3372 线段树 1",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "[13, 21]"
+  },
+  {
+    "post": "dsa-10-segment-tree",
+    "lang": "python",
+    "slot": 38,
+    "sha256": "0d8aee09380f8d04af7a86575a8eaff6848cadf2e84488e74151e965dd7df576",
+    "label": "洛谷 P1168 中位数",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "[7, 5, 5]"
+  },
+  {
+    "post": "dsa-11-lca",
+    "lang": "python",
+    "slot": 39,
+    "sha256": "96fd7fea76d9b07d0142cc807f8a67afe276580d60f9ceba75e20bb37773c371",
+    "label": "查询 3 和 6 的最近公共祖先，再让 6 上跳两层",
+    "fixture": "g = [[1, 2], [0, 3, 4], [0, 5], [1], [1], [2, 6], [5]]\ntree = Ancestors(g)\nprint(tree.lca(3, 6), tree.jump(6, 2))",
+    "requires": [],
+    "expected": "0 2"
+  },
+  {
+    "post": "dsa-11-lca",
+    "lang": "python",
+    "slot": 40,
+    "sha256": "a9368c9b05387d69feadf993ecfae976e409e472ae1a55e2c1feeb9375270252",
+    "label": "洛谷 P3379 最近公共祖先（LCA）",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "[1, 2, 2]"
+  },
+  {
+    "post": "dsa-11-lca",
+    "lang": "python",
+    "slot": 41,
+    "sha256": "5785871896a712118ac57eeb6cc20f324818deaa9bbcce00f6d6a93026fc850b",
+    "label": "LeetCode 1483 · 树节点的第 K 个祖先",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "2 -1"
+  },
+  {
+    "post": "dsa-12-bitmask-dp",
+    "lang": "python",
+    "slot": 42,
+    "sha256": "fc2ab78648a25743bb9e8986ceb6a0887da71d330ba4bf448a277b5f6eda8d6d",
+    "label": "四站全部到访后，输出分别停在 1、2、3 的最低费用",
+    "fixture": "print(route_table(cost)[-1][1:])",
+    "requires": [],
+    "expected": "[20, 18, 16]"
+  },
+  {
+    "post": "dsa-12-bitmask-dp",
+    "lang": "python",
+    "slot": 43,
+    "sha256": "315ab80df9f5230dce23416c6cb8e27ccd0a4d716034ab1c82acdd160a217f69",
+    "label": "洛谷 P1171 售货员的难题",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "21"
+  },
+  {
+    "post": "dsa-12-bitmask-dp",
+    "lang": "python",
+    "slot": 44,
+    "sha256": "f522013ccff951a6c93feec7bec25e576d0e5c5eb041674732f9e742051a794d",
+    "label": "洛谷 P1433 吃奶酪",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "7.00"
+  },
+  {
+    "post": "dsa-13-persistent-tree",
+    "lang": "python",
+    "slot": 45,
+    "sha256": "80eb64b33d732d976bb441ea8b0127b03f46e8f07f92d2561de0141a56633893",
+    "label": "比较第 6 版和第 1 版，统计期间新增的交易数",
+    "fixture": "print(prices.count(prices.roots[1], prices.roots[6]))",
+    "requires": [],
+    "expected": "5"
+  },
+  {
+    "post": "dsa-13-persistent-tree",
+    "lang": "python",
+    "slot": 46,
+    "sha256": "85feced8fe2b26ce8e073e539b5ae216c465100b51ecb2af3f0a89318d4c1594",
+    "label": "洛谷 P3834 可持久化线段树 2（静态区间第 k 小）",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "4 2"
+  },
+  {
+    "post": "dsa-13-persistent-tree",
+    "lang": "python",
+    "slot": 47,
+    "sha256": "5df1c4efe0b0e810415718dc710fa415c531c45eb47a88c9c9c58f30948b0e4f",
+    "label": "LeetCode 2080 · 区间内查询数字的频率",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "2 0"
+  },
+  {
+    "post": "dsa-14-rollback-dsu",
+    "lang": "python",
+    "slot": 48,
+    "sha256": "cffc76869ea89b9d898c3fa31989e066966f7c350914c852668d9c7066a5abf1",
+    "label": "输出撤销最近一次合并前后的连通点对数",
+    "fixture": "uf = RollbackDSU(3)\nuf.union(0, 1)\nmark = len(uf.history)\nuf.union(1, 2)\nprint(uf.pairs)\nuf.rollback(mark)\nprint(uf.pairs)",
+    "requires": [],
+    "expected": "3\n1"
+  },
+  {
+    "post": "dsa-14-rollback-dsu",
+    "lang": "python",
+    "slot": 49,
+    "sha256": "ae927fea0e6b8b1108e4471b3c032472e3fda7b54c8a9f58c4af4ca5413cfe49",
+    "label": "增加两条边再删除一条，查询两个时刻的连通点对数",
+    "fixture": "ops = [(\"add\", 0, 1), (\"add\", 1, 2), (\"ask\",), (\"del\", 1, 2), (\"ask\",)]\nprint(offline(3, ops, lambda uf, op: uf.pairs))",
+    "requires": [
+      1
+    ],
+    "expected": "[3, 1]"
+  },
+  {
+    "post": "dsa-14-rollback-dsu",
+    "lang": "python",
+    "slot": 50,
+    "sha256": "c1d1a795d2c39dacb21af1a20f0a2f93c5531e1cfc15bf35b43ed0471f93779e",
+    "label": "洛谷 P2147 洞穴勘测",
+    "fixture": "",
+    "requires": [
+      1,
+      2
+    ],
+    "expected": "['Yes', 'No']"
+  },
+  {
+    "post": "dsa-14-rollback-dsu",
+    "lang": "python",
+    "slot": 51,
+    "sha256": "f45f9e6bd0ba49a65e1693125d8291ccb4823c3f3fe32d4b2daaa77226000308",
+    "label": "洛谷 P1197 星球大战",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "[1, 2, 2]"
+  },
+  {
+    "post": "dsa-15-centroid-decomposition",
+    "lang": "python",
+    "slot": 52,
+    "sha256": "236cc9f74f4aa1a835760b0ef4a6a9507e02f9274e4f33e7a7a76105536c0108",
+    "label": "输出首轮重心及各分支的（距离，边数）",
+    "fixture": "center, groups = next(centroid_groups(graph))\nprint(center)\nprint(groups)",
+    "requires": [],
+    "expected": "0\n[[(2, 1), (4, 2)], [(1, 1), (2, 2)], [(3, 1)]]"
+  },
+  {
+    "post": "dsa-15-centroid-decomposition",
+    "lang": "python",
+    "slot": 53,
+    "sha256": "bd9320e5fcb84fba942825456ecc54e705b228d64ce24481a75d3dafbba777d2",
+    "label": "洛谷 P3806 点分治",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "['AYE', 'AYE', 'NAY']"
+  },
+  {
+    "post": "dsa-15-centroid-decomposition",
+    "lang": "python",
+    "slot": 54,
+    "sha256": "6c0458308c681516d348df74603b00d2cb61007dcf3c0f86c3b310f7f0e8bdaa",
+    "label": "洛谷 P4149 Race",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "2\n-1"
+  },
+  {
+    "post": "dsa-16-max-flow",
+    "lang": "python",
+    "slot": 55,
+    "sha256": "7201657d168fd725d215b1851ef07ba95536771816ed4ac768e2537a5696f9f9",
+    "label": "两条独立路径的容量分别为 2 和 1，求最大流",
+    "fixture": "net = Dinic(4)\nnet.add(0, 1, 2)\nnet.add(1, 3, 2)\nnet.add(0, 2, 1)\nnet.add(2, 3, 1)\nprint(net.max_flow(0, 3))",
+    "requires": [],
+    "expected": "3"
+  },
+  {
+    "post": "dsa-16-max-flow",
+    "lang": "python",
+    "slot": 56,
+    "sha256": "4c484ddf3ba122e2ba5e47ddef990f3fdbee4064047aeb1ee4788a10e5c98101",
+    "label": "洛谷 P3386 二分图最大匹配",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "2\n1"
+  },
+  {
+    "post": "dsa-16-max-flow",
+    "lang": "python",
+    "slot": 57,
+    "sha256": "e642d8519aa13bfcfc081b2042958646a86f67b6e60266df3339fa8e16043918",
+    "label": "洛谷 P4174 最大获利",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "2"
+  },
+  {
+    "post": "dsa-17-elementary-sorts",
+    "lang": "python",
+    "slot": 58,
+    "sha256": "e0581e7782c2966ba5a2ebaba551ef9109bc23eecfb4b76c8efe2a337b4c2c06",
+    "label": "冒泡排序 · 使用动画里的六个数",
+    "fixture": "a = [4, 2, 6, 1, 5, 3]\nbubble_sort(a)\nprint(a)",
+    "requires": [],
+    "expected": "[1, 2, 3, 4, 5, 6]"
+  },
+  {
+    "post": "dsa-17-elementary-sorts",
+    "lang": "python",
+    "slot": 59,
+    "sha256": "f67e892cccfb371e56a60aab7c3d1cc0f7192f6baad8668ebfd123979d06245d",
+    "label": "选择排序 · 使用动画里的六个数",
+    "fixture": "a = [4, 2, 6, 1, 5, 3]\nselection_sort(a)\nprint(a)",
+    "requires": [],
+    "expected": "[1, 2, 3, 4, 5, 6]"
+  },
+  {
+    "post": "dsa-17-elementary-sorts",
+    "lang": "python",
+    "slot": 60,
+    "sha256": "5781c9b0b349d99c3321bf9d67e9cd29c6d96bd872561ce4e318c977c2075aa5",
+    "label": "插入排序 · 使用动画里的六个数",
+    "fixture": "a = [4, 2, 6, 1, 5, 3]\ninsertion_sort(a)\nprint(a)",
+    "requires": [],
+    "expected": "[1, 2, 3, 4, 5, 6]"
+  },
+  {
+    "post": "dsa-17-elementary-sorts",
+    "lang": "python",
+    "slot": 61,
+    "sha256": "f5a0a028d18961c75238a89bd3216dc2c4ea91c98049f98292c92e22e5a357f3",
+    "label": "LeetCode 937 · 重新排列日志文件",
+    "fixture": "",
+    "requires": [
+      3
+    ],
+    "expected": "['a art', 'b art', 'd2 8', 'd1 3']"
+  },
+  {
+    "post": "dsa-17-elementary-sorts",
+    "lang": "python",
+    "slot": 62,
+    "sha256": "916f07cf6ef672ebf9e87c627e8a25148112ed97ed04c2661703df7b3e5a9e82",
+    "label": "洛谷 P1116 车厢重组",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "3"
+  },
+  {
+    "post": "dsa-18-lookup",
+    "lang": "python",
+    "slot": 63,
+    "sha256": "656a21527e2065951629fe96c6962dea0cc44f363d51ad824ec20bda8c39b5b3",
+    "label": "比较顺序查找和哈希索引得到的首个位置",
+    "fixture": "a = [7, 10, 10, 10, 14]\nprint(linear_find(a, 10), first_index(a)[10])",
+    "requires": [],
+    "expected": "1 1"
+  },
+  {
+    "post": "dsa-18-lookup",
+    "lang": "python",
+    "slot": 64,
+    "sha256": "3848917fe1de36bcd64bccffcdec963cff7e35810a1d5c3947a91f0084688e27",
+    "label": "LeetCode 1 · 两数之和",
+    "fixture": "",
+    "requires": [],
+    "expected": "[0, 2]"
+  },
+  {
+    "post": "dsa-18-lookup",
+    "lang": "python",
+    "slot": 65,
+    "sha256": "f7f7fe2d4bb614c03f74f9cc247c1d4128235bef4decc4c8739c4cec6e151a99",
+    "label": "倍增后再二分，找第一个不小于 15 的下标",
+    "fixture": "a = [2, 5, 5, 8, 11, 15, 15]\nprint(exponential_lower_bound(lambda i: a[i] if i < len(a) else None, 15))",
+    "requires": [],
+    "expected": "5"
+  },
+  {
+    "post": "dsa-18-lookup",
+    "lang": "python",
+    "slot": 66,
+    "sha256": "beb264eadfe5bd76bbbc97fdb297fde059b2bdf31bea6823cc944eb0de8c8384",
+    "label": "洛谷 P2249 查找",
+    "fixture": "",
+    "requires": [
+      3
+    ],
+    "expected": "2 -1 6 -1"
+  },
+  {
+    "post": "dsa-19-dfs",
+    "lang": "python",
+    "slot": 67,
+    "sha256": "8111dbd62cd91fae49c13088d67de8c4843a7e0c67e864517a73284567b0470f",
+    "label": "从左上角开始，输出连通的陆地格数",
+    "fixture": "print(flood([\"110\", \"010\", \"011\"], (0, 0), \"1\", set()))",
+    "requires": [],
+    "expected": "5"
+  },
+  {
+    "post": "dsa-19-dfs",
+    "lang": "python",
+    "slot": 68,
+    "sha256": "8dc7da8ade68e3762d359455f24fca15d30e19017d3541c9d61c087f41899016",
+    "label": "LeetCode 695 · 岛屿的最大面积",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "4"
+  },
+  {
+    "post": "dsa-19-dfs",
+    "lang": "python",
+    "slot": 69,
+    "sha256": "ab641001fb4925addaff6f530850b13524e3b7b47c5269521a3f102eb58078c7",
+    "label": "LeetCode 1020 · 飞地的数量",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "3\n0"
+  },
+  {
+    "post": "dsa-20-greedy",
+    "lang": "python",
+    "slot": 70,
+    "sha256": "40a6c8162bc27e0fe087471c3b8db41dbee8820c031219aca1659bb9618fd4b1",
+    "label": "按结束时间选出一组最多的不重叠区间",
+    "fixture": "print(schedule([(1, 4), (2, 3), (3, 5), (6, 8), (7, 9)]))",
+    "requires": [],
+    "expected": "[(2, 3), (3, 5), (6, 8)]"
+  },
+  {
+    "post": "dsa-20-greedy",
+    "lang": "python",
+    "slot": 71,
+    "sha256": "31c18c860bc1ec781cbb46242948fc3905323de6a4512680013885c39458e82c",
+    "label": "LeetCode 435 · 无重叠区间",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "2\n0"
+  },
+  {
+    "post": "dsa-20-greedy",
+    "lang": "python",
+    "slot": 72,
+    "sha256": "35b2cd9202896dad0eceeb809028eea284e227e0cc62fe70d498daccfbe9db72",
+    "label": "LeetCode 452 · 用最少数量的箭引爆气球",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "2\n1"
+  },
+  {
+    "post": "dsa-21-merge-sort",
+    "lang": "python",
+    "slot": 73,
+    "sha256": "93471b39eb53ac6b22a535efa9fdebe91d90964b33541d6d126e634b99c22724",
+    "label": "归并排序 · 使用动画里的六个数",
+    "fixture": "a = [4, 2, 6, 1, 5, 3]\nmerge_sort(a)\nprint(a)",
+    "requires": [],
+    "expected": "[1, 2, 3, 4, 5, 6]"
+  },
+  {
+    "post": "dsa-21-merge-sort",
+    "lang": "python",
+    "slot": 74,
+    "sha256": "bdb891fe4f724ec87185b83801004f54b2dd63a6e3ab60cd51ddbd0c1a60b98b",
+    "label": "LeetCode 88 · 合并两个有序数组",
+    "fixture": "",
+    "requires": [],
+    "expected": "[1, 2, 4, 4, 7]"
+  },
+  {
+    "post": "dsa-21-merge-sort",
+    "lang": "python",
+    "slot": 75,
+    "sha256": "3a05365e203259c88dd052b7b1d6876657dd0f06458d1ad232930dad5749c2b6",
+    "label": "LeetCode 315 · 计算右侧小于当前元素的个数",
+    "fixture": "",
+    "requires": [],
+    "expected": "[2, 1, 1, 0]\n[1, 1, 0]"
+  },
+  {
+    "post": "dsa-22-quicksort",
+    "lang": "python",
+    "slot": 76,
+    "sha256": "31b09c4cd5af36e554f12cd77454e42d7ae19391eac6f9b0222d5cd57a24151d",
+    "label": "以 4 为基准，输出等值段的左右边界与划分结果",
+    "fixture": "a = [4, 6, 4, 1, 5, 4, 2]\nprint(partition(a, 0, len(a), 4))\nprint(a)",
+    "requires": [],
+    "expected": "(2, 5)\n[2, 1, 4, 4, 4, 5, 6]"
+  },
+  {
+    "post": "dsa-22-quicksort",
+    "lang": "python",
+    "slot": 77,
+    "sha256": "1ff81038d5f93b2acd1dca894d198069e0dcc89f2d94c8012313581ee8379142",
+    "label": "快速排序 · 使用动画里的六个数",
+    "fixture": "a = [4, 2, 6, 1, 5, 3]\nquick_sort(a)\nprint(a)",
+    "requires": [
+      1
+    ],
+    "expected": "[1, 2, 3, 4, 5, 6]"
+  },
+  {
+    "post": "dsa-22-quicksort",
+    "lang": "python",
+    "slot": 78,
+    "sha256": "5730d42a1995a26064dc257365a99c63131d959e833565d08d40ecd56f4a84b9",
+    "label": "LeetCode 75 · 颜色分类",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "[0, 0, 1, 1, 2, 2]"
+  },
+  {
+    "post": "dsa-22-quicksort",
+    "lang": "python",
+    "slot": 79,
+    "sha256": "ce14e18a20f174be6421af18a887fd7fb46fbac2030b26333db27d5d30af627c",
+    "label": "LeetCode 215 · 数组中的第K个最大元素",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "5\n7"
+  },
+  {
+    "post": "dsa-23-shell-heap-sort",
+    "lang": "python",
+    "slot": 80,
+    "sha256": "188f383f8288d894260e9f189a9a36b95a2b0913d6ed3edde62b79c42c01c30a",
+    "label": "希尔排序 · 使用动画里的六个数",
+    "fixture": "a = [4, 2, 6, 1, 5, 3]\nshell_sort(a)\nprint(a)",
+    "requires": [],
+    "expected": "[1, 2, 3, 4, 5, 6]"
+  },
+  {
+    "post": "dsa-23-shell-heap-sort",
+    "lang": "python",
+    "slot": 81,
+    "sha256": "fe8185fec930250e12dc129d8c6e87a97b19b9891bd568d676afb538b3ea6739",
+    "label": "堆排序 · 使用动画里的六个数",
+    "fixture": "a = [4, 2, 6, 1, 5, 3]\nheap_sort(a)\nprint(a)",
+    "requires": [],
+    "expected": "[1, 2, 3, 4, 5, 6]"
+  },
+  {
+    "post": "dsa-23-shell-heap-sort",
+    "lang": "python",
+    "slot": 82,
+    "sha256": "227a541d7e60545fd9b0b9595ffa8c27413aa403c5ae93134936581b0d5e170d",
+    "label": "LeetCode 912 · 排序数组",
+    "fixture": "",
+    "requires": [
+      2
+    ],
+    "expected": "[-1, 0, 2, 4, 4]"
+  },
+  {
+    "post": "dsa-23-shell-heap-sort",
+    "lang": "python",
+    "slot": 83,
+    "sha256": "b9c3c9ea19523b72ccf3ec644f93e41faa1ae28dcc9562ac051618772c5dfd91",
+    "label": "LeetCode 703 · 数据流中的第 K 大元素",
+    "fixture": "",
+    "requires": [],
+    "expected": "[5, 5, 7]"
+  },
+  {
+    "post": "dsa-24-backtracking",
+    "lang": "python",
+    "slot": 84,
+    "sha256": "64b4e385cfa0a7a354444a22bdcdfefd6c077a62ff5d6c9e8396604a194568b8",
+    "label": "从 1、2、2、3 中取两个数，去除重复组合",
+    "fixture": "print(combinations_unique([1, 2, 2, 3], 2))",
+    "requires": [],
+    "expected": "[[1, 2], [1, 3], [2, 2], [2, 3]]"
+  },
+  {
+    "post": "dsa-24-backtracking",
+    "lang": "python",
+    "slot": 85,
+    "sha256": "95790d92eeee0fd0d2a2fb829e7c946998429edbdc059dc85a8db843bee8793b",
+    "label": "LeetCode 90 · 子集 II",
+    "fixture": "",
+    "requires": [],
+    "expected": "[[], [1], [1, 2], [1, 2, 2], [2], [2, 2]]"
+  },
+  {
+    "post": "dsa-24-backtracking",
+    "lang": "python",
+    "slot": 86,
+    "sha256": "b6fe19e4b8e3a72f82640d02bfbc1ffa59ce7c7035044ca8809eaacd99a3fbce",
+    "label": "LeetCode 52 · N 皇后 II",
+    "fixture": "",
+    "requires": [],
+    "expected": "2\n0"
+  },
+  {
+    "post": "dsa-25-distribution-sorts",
+    "lang": "python",
+    "slot": 87,
+    "sha256": "67935064743dc71cfb5ab1bb1353693f8f8dc6a832ea75500b3cc8d9a0d09ed5",
+    "label": "对整数 2、0、2、1、0 做稳定计数排序",
+    "fixture": "print(counting_sort([2, 0, 2, 1, 0], 3))",
+    "requires": [],
+    "expected": "[0, 0, 1, 2, 2]"
+  },
+  {
+    "post": "dsa-25-distribution-sorts",
+    "lang": "python",
+    "slot": 88,
+    "sha256": "4afc9a14a182501230d6cec0c99700dfb7f652ca0a7b449722d775ba58a259d3",
+    "label": "将六个整数分到三个桶，按桶内排序结果拼接",
+    "fixture": "",
+    "requires": [],
+    "expected": "[-2, 0, 1, 4, 7, 8]"
+  },
+  {
+    "post": "dsa-25-distribution-sorts",
+    "lang": "python",
+    "slot": 89,
+    "sha256": "737823ddb1d91fe81e474924106556a27b1825a29517a6589335a91019c88022",
+    "label": "LeetCode 1122 · 数组的相对排序",
+    "fixture": "",
+    "requires": [],
+    "expected": "[3, 4, 4, 1, 1, 2]"
+  },
+  {
+    "post": "dsa-25-distribution-sorts",
+    "lang": "python",
+    "slot": 90,
+    "sha256": "f82836cede83f3d709464a3cee5c7aab06e865966fbbb3576752f388f80f302e",
+    "label": "LeetCode 164 · 最大间距",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "7\n0"
+  },
+  {
+    "post": "dsa-26-bidirectional-bfs",
+    "lang": "python",
+    "slot": 91,
+    "sha256": "ab7e2e6ab80707b9d36076fc34d70a0c2fd9d6662b3523bdb0d1e1701fc80f0f",
+    "label": "双向搜索从 0 到 4 的最短边数",
+    "fixture": "g = [[1], [0, 2, 3], [1, 4], [1, 4], [2, 3]]\nprint(bidirectional(0, 4, lambda u: g[u]))",
+    "requires": [],
+    "expected": "3"
+  },
+  {
+    "post": "dsa-26-bidirectional-bfs",
+    "lang": "python",
+    "slot": 92,
+    "sha256": "1ae44edab22358ddc6d26995e79116fdcb29e640b201fef808b9a76b396fcaac",
+    "label": "LeetCode 752 · 打开转盘锁",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "4\n-1"
+  },
+  {
+    "post": "dsa-26-bidirectional-bfs",
+    "lang": "python",
+    "slot": 93,
+    "sha256": "38ba37a25464c9df5796bf4ccd9ce2b4e417c1be7a8a41ac45b5c0d209321792",
+    "label": "LeetCode 127 · 单词接龙",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "4"
+  },
+  {
+    "post": "dsa-27-a-star",
+    "lang": "python",
+    "slot": 94,
+    "sha256": "92b73b1c83d15f94dc7bf59dca02cb72c599d381351a827f2758a6855e7d4201",
+    "label": "比较直达与中转的代价，输出最短距离",
+    "fixture": "g = [[(1, 1), (2, 5)], [(2, 2)], []]\nh = [3, 2, 0]\nprint(astar(0, 2, lambda u: g[u], lambda u: h[u]))",
+    "requires": [],
+    "expected": "3"
+  },
+  {
+    "post": "dsa-27-a-star",
+    "lang": "python",
+    "slot": 95,
+    "sha256": "5dd3c5d03b0b1fadc4e77b12590e7d160f479d150b56f2933a7067f630063e48",
+    "label": "LeetCode 1091 · 二进制矩阵中的最短路径",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "2\n1"
+  },
+  {
+    "post": "dsa-27-a-star",
+    "lang": "python",
+    "slot": 96,
+    "sha256": "d82c291e1c0de8ba37d43237999d5d73ea3deaf92afc3528ce0a635f3e51e804",
+    "label": "LeetCode 773 · 滑动谜题",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "2\n-1"
+  },
+  {
+    "post": "dsa-28-topological-sort",
+    "lang": "python",
+    "slot": 97,
+    "sha256": "e2d2162c86f15d03071e1c6f9aaf07ce6407c307f9e4a26634846b26c4ced91c",
+    "label": "按编号优先输出满足先修关系的课程顺序",
+    "fixture": "print(topological(4, [(0, 2), (1, 2), (2, 3)])[0])",
+    "requires": [],
+    "expected": "[0, 1, 2, 3]"
+  },
+  {
+    "post": "dsa-28-topological-sort",
+    "lang": "python",
+    "slot": 98,
+    "sha256": "c65ac7ee8f585b4376a17bbff9243a384ab4cb3888662135fba5a70e1461bd4f",
+    "label": "LeetCode 210 · 课程表 II",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "[0, 1, 2, 3]\n[]"
+  },
+  {
+    "post": "dsa-28-topological-sort",
+    "lang": "python",
+    "slot": 99,
+    "sha256": "90aad0ca58277f3731c7de6b1c7360f5fa0bc7f2f6d079a10dcc25f84101ca46",
+    "label": "LeetCode 2050 · 并行课程 III",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "9"
+  },
+  {
+    "post": "dsa-29-ida-star",
+    "lang": "python",
+    "slot": 100,
+    "sha256": "8c0421b1435cc8ba1077c1a557d5f019914f9f187cfb367d7f353f8b0350ea34",
+    "label": "从 0 走到 3，每步只能前进一格，初始估计为 1",
+    "fixture": "g = [[1], [2], [3], []]\nprint(ida_star(0, 3, lambda u: g[u], lambda u: int(u != 3)))",
+    "requires": [],
+    "expected": "3"
+  },
+  {
+    "post": "dsa-29-ida-star",
+    "lang": "python",
+    "slot": 101,
+    "sha256": "5cee0946fc210a0769fd92ef0defb885889781877f7ef084a3448ffaffc06d01",
+    "label": "洛谷 P1379 八数码难题",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "1\n0\n8"
+  },
+  {
+    "post": "dsa-29-ida-star",
+    "lang": "python",
+    "slot": 102,
+    "sha256": "478aa04430da88991fb009e4a2cc37bd490e47963ce30e7f5b0cecb8acc2a691",
+    "label": "洛谷 P2324 骑士精神",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "1"
+  },
+  {
+    "post": "dsa-30-cdq",
+    "lang": "python",
+    "slot": 103,
+    "sha256": "16720c450ceca6348065db7030f47e9eef154031fb5c27acb8d508156d4765a8",
+    "label": "横纵坐标上限均为 2，比较两次前缀查询结果",
+    "fixture": "events = [(\"add\", 1, 1, 5), (\"add\", 2, 3, 7), (\"ask\", 2, 2, 0),\n          (\"add\", 2, 2, 2), (\"ask\", 2, 2, 1)]\nprint(cdq(events, 2))",
+    "requires": [],
+    "expected": "[5, 7]"
+  },
+  {
+    "post": "dsa-30-cdq",
+    "lang": "python",
+    "slot": 104,
+    "sha256": "2886904c3593b583646faeda6776574f7dea52d09469105fe4db937d1a25e969",
+    "label": "洛谷 P4390 Mokia 摩基亚",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "[5, 7]"
+  },
+  {
+    "post": "dsa-30-cdq",
+    "lang": "python",
+    "slot": 105,
+    "sha256": "6befc8b47f3c1d05d2b397819d4990b4b4afee2496ac34f9d3d776c0729ef29f",
+    "label": "洛谷 P3810 三维偏序 / 陌上花开",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "[0, 2, 2, 0]"
+  },
+  {
+    "post": "dsa-31-aho-corasick",
+    "lang": "python",
+    "slot": 106,
+    "sha256": "403974021234d59d7d5edd075da9e8732518cbcf0a95c79d47ab0f6831df06bf",
+    "label": "检查 she 的失配指针是否指向 he，再输出节点总数",
+    "fixture": "go, fail, order, ends = automaton([\"he\", \"she\", \"his\", \"hers\"], \"ehirs\")\nprint(fail[ends[1]] == ends[0], len(go))",
+    "requires": [],
+    "expected": "True 10"
+  },
+  {
+    "post": "dsa-31-aho-corasick",
+    "lang": "python",
+    "slot": 107,
+    "sha256": "0f2273142eafb557ac579ad1e442d676959eb7d27aba5f3f98c4b8006ca7b08b",
+    "label": "洛谷 P5357 AC 自动机",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "[4, 3, 2, 3]\n[1, 1, 0, 1]"
+  },
+  {
+    "post": "dsa-31-aho-corasick",
+    "lang": "python",
+    "slot": 108,
+    "sha256": "125eb0c8a252e2995620fbf4921d1b9897510c1f56e095d6ac7ec1309f540237",
+    "label": "洛谷 P4052 文本生成器",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "52\n1"
+  },
+  {
+    "post": "dsa-32-convex-hull-dp",
+    "lang": "python",
+    "slot": 109,
+    "sha256": "e6bd02dff5bc003d89dbcb43529943c69baf8e6472be4c644d494b5a5a9bf5fb",
+    "label": "插入三条直线，输出 x 从 0 到 4 时的最小值",
+    "fixture": "hull = MinHull()\nfor m, b in [(0, 0), (-2, 6), (-4, 8)]:\n    hull.add(m, b)\nprint([hull.query(x) for x in range(5)])",
+    "requires": [],
+    "expected": "[0, 0, 0, -4, -8]"
+  },
+  {
+    "post": "dsa-32-convex-hull-dp",
+    "lang": "python",
+    "slot": 110,
+    "sha256": "2016de9cb316efc790c7db5d7d8f0531216adaf59bf9504ebd885408cc599b56",
+    "label": "洛谷 P3195 玩具装箱",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "4"
+  },
+  {
+    "post": "dsa-32-convex-hull-dp",
+    "lang": "python",
+    "slot": 111,
+    "sha256": "3972ac6073eb02ac2033f06a422715ffe94ed47109de6ec49bc80edf91d37fa2",
+    "label": "洛谷 P2120 仓库建设",
+    "fixture": "",
+    "requires": [
+      1
+    ],
+    "expected": "10\n3"
   }
 ]

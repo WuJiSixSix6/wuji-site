@@ -117,7 +117,8 @@ def smaller_after(a):
                 answer[order[i]] += j - m
                 buf[p] = order[i]
                 i += 1
-        order[l:r] = buf[l:r]
+        for p in range(l, r):
+            order[p] = buf[p]
 
     sort(0, len(a))
     return answer

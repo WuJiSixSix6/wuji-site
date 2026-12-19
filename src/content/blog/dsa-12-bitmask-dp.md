@@ -107,7 +107,7 @@ from math import dist
 
 
 def cheese(points):
-    nodes = [(0, 0), *points]
+    nodes = [(0, 0)] + list(points)
     cost = [[dist(a, b) for b in nodes] for a in nodes]
     return min(route_table(cost)[-1])
 

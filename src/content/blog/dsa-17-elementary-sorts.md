@@ -93,8 +93,9 @@ def insertion_sort(a, key=lambda x: x):
 ```python
 def reorderLogFiles(logs):
     def key(log):
-        name, content = log.split(" ", 1)
-        if content[0].isdigit():
+        split = log.index(" ")
+        name, content = log[:split], log[split + 1:]
+        if "0" <= content[0] <= "9":
             return (1,)
         return (0, content, name)
 

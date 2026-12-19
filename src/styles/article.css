@@ -217,6 +217,32 @@ html.dark .wuji-code-block { background: var(--bg-surface); }
   max-height: 14em;
   overflow-y: auto;
 }
+.wuji-input,
+.wuji-sample-info {
+  margin-top: 10px;
+  font: 400 13px/1.65 var(--font-sans);
+  color: var(--text-secondary);
+}
+.wuji-input summary { cursor: pointer; }
+.wuji-driver {
+  font-family: var(--font-mono);
+  background: var(--bg-surface);
+  border-radius: 4px;
+  margin-top: 6px;
+  padding: 8px;
+  white-space: pre;
+  overflow-x: auto;
+}
+.wuji-sample-info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-hairline);
+}
+.wuji-result .wuji-copy-sample { color: var(--accent-jade); }
 @media (pointer: coarse) {
   .wuji-actions button, .wuji-result button {min-height: 36px;}
 }

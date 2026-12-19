@@ -33,7 +33,7 @@ def ida_star(start, goal, neighbors, estimate, limit=inf):
     bound = estimate(start)
     path = {start}
 
-    def search(u, g):
+    def search(u, g, bound):
         f = g + estimate(u)
         if f > bound:
             return False, f
@@ -44,7 +44,7 @@ def ida_star(start, goal, neighbors, estimate, limit=inf):
             if v in path:
                 continue
             path.add(v)
-            solved, value = search(v, g + 1)
+            solved, value = search(v, g + 1, bound)
             path.remove(v)
             if solved:
                 return True, value
@@ -52,7 +52,7 @@ def ida_star(start, goal, neighbors, estimate, limit=inf):
         return False, next_bound
 
     while bound <= limit:
-        solved, value = search(start, 0)
+        solved, value = search(start, 0, bound)
         if solved:
             return value
         if value == inf:
@@ -127,7 +127,7 @@ def knight_board(rows):
                 adj[i].append(j)
 
     def estimate(s):
-        return sum(x != "*" and x != y for x, y in zip(s, goal))
+        return sum(1 for x, y in zip(s, goal) if x != "*" and x != y)
 
     def moves(s):
         i = s.index("*")

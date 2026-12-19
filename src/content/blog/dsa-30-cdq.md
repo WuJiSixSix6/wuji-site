@@ -110,7 +110,8 @@ def mokia(commands):
         if op[0] == 3:
             break
         if op[0] == 1:
-            events.append(("add", *op[1:]))
+            _, x, y, weight = op
+            events.append(("add", x, y, weight))
         elif op[0] == 2:
             _, a, b, c, d = op
             for x, y in [(c, d), (a-1, d), (c, b-1), (a-1, b-1)]:
@@ -139,7 +140,8 @@ print(mokia(ops))  # [5, 7]
 ```python
 def dominance_histogram(points):
     timeline = []
-    for i, (x, y, z) in enumerate(points):
+    for i, point in enumerate(points):
+        x, y, z = point
         timeline.append((z, 0, ("add", x, y, 1)))
         timeline.append((z, 1, ("ask", x, y, i)))
     events = [event for z, flag, event in sorted(timeline)]

@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "test:examples": "node runner/check.mjs",
     "test:browser": "node runner/browser.mjs",
-    "build": "npm run test:examples && astro build && node scripts/precompress.mjs",
+    "build": "npm run test:examples && astro build --force && node scripts/precompress.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

@@ -28,6 +28,7 @@ const samples = {
 function verifyInputs() {
   const inputs = [
     'build.py',
+    'dsa.py',
     'examples.json',
     'tensor.py',
     'python.c',
@@ -94,17 +95,23 @@ function verifyModule(lang) {
   rejected._initialize();
   assert.equal(rejected.run(-1), -1);
   const entries = manifest.filter((s) => s.lang === lang);
-  assert.equal(entries.length, samples[lang].length);
+  assert.equal(entries.filter((s) => !s.post.startsWith('dsa-')).length, samples[lang].length);
   for (const [slot, item] of entries.entries()) {
     assert.equal(item.slot, slot);
     const guest = create();
     guest._initialize();
     const n = guest.run(slot);
-    assert.ok(n > 0 && n <= 4096);
+    const label = item.post + ' slot ' + slot;
+    assert.ok(n > 0 && n <= 4096, label + ' returned invalid output length ' + n);
     const output = new TextDecoder('utf-8', { fatal: true }).decode(
       new Uint8Array(guest.memory.buffer, guest.output(), n),
     );
-    assert.ok(output.includes(samples[lang][slot]), lang + ' slot ' + slot);
+    if (item.post.startsWith('dsa-')) {
+      assert.ok(item.expected?.length, label);
+      assert.equal(output.trimEnd(), item.expected, label);
+    } else {
+      assert.ok(output.includes(samples[lang][slot]), label);
+    }
     assert.ok(guest.remaining.value > 0 && guest.remaining.value < 12000000);
     new Uint8Array(guest.memory.buffer).fill(0);
   }

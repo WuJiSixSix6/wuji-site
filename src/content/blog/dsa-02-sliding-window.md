@@ -65,7 +65,10 @@ def windows_at_most(items, k):
 
 ```python
 def totalFruit(fruits):
-    return max((r - l for l, r in windows_at_most(fruits, 2)), default=0)
+    best = 0
+    for left, right in windows_at_most(fruits, 2):
+        best = max(best, right - left)
+    return best
 
 
 print(totalFruit([1, 2, 1, 3, 3]))  # 3

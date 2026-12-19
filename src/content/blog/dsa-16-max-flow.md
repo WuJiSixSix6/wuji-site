@@ -72,14 +72,14 @@ class Dinic:
         flow = 0
         limit = sum(edge[2] for edge in self.g[s])
 
-        def send(u, available):
+        def send(u, available, level, cur):
             if u == t:
                 return available
             while cur[u] < len(self.g[u]):
                 edge = self.g[u][cur[u]]
                 v, rev, cap = edge
                 if cap > 0 and level[v] == level[u] + 1:
-                    pushed = send(v, min(available, cap))
+                    pushed = send(v, min(available, cap), level, cur)
                     if pushed:
                         edge[2] -= pushed
                         self.g[v][rev][2] += pushed
@@ -92,7 +92,10 @@ class Dinic:
             if level[t] == -1:
                 return flow
             cur = [0] * len(self.g)
-            while pushed := send(s, limit):
+            while True:
+                pushed = send(s, limit, level, cur)
+                if not pushed:
+                    break
                 flow += pushed
 ```
 
@@ -154,7 +157,8 @@ def max_profit(costs, customers):
     total = sum(gain for a, b, gain in customers)
     for station, cost in enumerate(costs, 1):
         net.add(station, t, cost)
-    for i, (a, b, gain) in enumerate(customers, n + 1):
+    for i, customer in enumerate(customers, n + 1):
+        a, b, gain = customer
         net.add(s, i, gain)
         net.add(i, a, total + 1)
         net.add(i, b, total + 1)

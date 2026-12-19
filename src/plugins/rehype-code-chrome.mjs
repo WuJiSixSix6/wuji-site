@@ -96,6 +96,33 @@ export default function rehypeCodeChrome() {
       const wrapper = element('div', { className: ['wuji-code-block'], 'data-lang': langRaw }, header);
       if (example) {
         wrapper.properties['data-example'] = example.sha256;
+        const extras = [];
+        if (example.post.startsWith('dsa-')) {
+          const required = example.requires;
+          wrapper.properties['data-requires'] = required.join(',');
+          if (example.fixture) {
+            extras.push(
+              element(
+                'details',
+                { className: ['wuji-input'] },
+                element('summary', {}, text('查看样例调用')),
+                element('div', { className: ['wuji-driver'] }, text(example.fixture)),
+              ),
+            );
+          }
+          extras.push(
+            element(
+              'div',
+              { className: ['wuji-sample-info'] },
+              element(
+                'span',
+                {},
+                text(required.length ? '自动载入第 ' + required.join('、') + ' 段代码' : '可独立运行'),
+              ),
+              element('button', { type: 'button', className: ['wuji-copy-sample'] }, text('复制完整示例')),
+            ),
+          );
+        }
         actions.children.push(
           element(
             'button',
@@ -124,6 +151,7 @@ export default function rehypeCodeChrome() {
               text((tiny ? '本机 · 轻量张量实现（非原生 PyTorch） · ' : '本机 · ') + example.label),
             ),
             element('samp', { hidden: true }),
+            ...extras,
           ),
         );
       }

@@ -18,6 +18,12 @@ try {
     serviceWorkers: 'block',
     reducedMotion: 'reduce',
   });
+  // Check the exact text sent to the clipboard without changing the developer's clipboard.
+  await context.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText: async (text) => { window.copiedSample = text; } },
+    });
+  });
   context.setDefaultTimeout(8000);
   const errors = [];
   const workers = new Set();
@@ -69,10 +75,32 @@ try {
     await output.waitFor({ state: 'visible' });
     const data = await output.textContent();
     assert.ok(data.length && Buffer.byteLength(data) <= 4096);
+    if (spec.post.startsWith('dsa-')) {
+      assert.equal(data, spec.expected, spec.post + ' output');
+      const blocks = page.locator('.wuji-code-block');
+      const chapter = examples.filter((e) => e.post === spec.post);
+      assert.deepEqual(
+        await blocks.evaluateAll((all) => all.map((b) => b.dataset.example)),
+        chapter.map((e) => e.sha256),
+        spec.post + ' has an unreviewed or reordered code block',
+      );
+      if (spec.fixture) {
+        await block.locator('.wuji-input summary').click();
+        assert.equal(await block.locator('.wuji-driver').textContent(), spec.fixture);
+      }
+      const parts = [];
+      for (const n of spec.requires) {
+        parts.push((await blocks.nth(n - 1).locator('pre code').textContent()).trim());
+      }
+      parts.push(src);
+      if (spec.fixture) parts.push(spec.fixture);
+      await block.locator('.wuji-copy-sample').click();
+      assert.equal(await page.evaluate(() => window.copiedSample), parts.join('\n\n\n') + '\n');
+    }
     assert.equal(downloads.length, before + 1);
     assert.ok(downloads.at(-1).startsWith('_astro/' + spec.lang + '-'));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-    await block.locator('.wuji-result button').click();
+    await block.locator('.wuji-run-info button').click();
     assert.equal(await output.textContent(), '');
     await released();
   }

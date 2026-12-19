@@ -62,8 +62,11 @@ def adjacent(grid, i, j):
 
 ```python
 def updateMatrix(mat):
-    starts = [(i, j) for i, row in enumerate(mat)
-              for j, x in enumerate(row) if x == 0]
+    starts = []
+    for i, row in enumerate(mat):
+        for j, x in enumerate(row):
+            if x == 0:
+                starts.append((i, j))
     d = bfs(starts, lambda pos: adjacent(mat, *pos))
     return [[d[i, j] for j in range(len(row))]
             for i, row in enumerate(mat)]
@@ -97,8 +100,12 @@ def shortestPath(grid, k):
                 yield x, y, cost
 
     d = bfs([(0, 0, 0)], neighbors)
-    return min((steps for (i, j, _), steps in d.items()
-                if i == rows - 1 and j == cols - 1), default=-1)
+    arrivals = []
+    for state, steps in d.items():
+        i, j, used = state
+        if i == rows - 1 and j == cols - 1:
+            arrivals.append(steps)
+    return min(arrivals) if arrivals else -1
 
 
 print(shortestPath([[0, 1, 0, 1, 0], [0, 0, 0, 1, 0]], 1))  # 5

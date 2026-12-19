@@ -80,8 +80,9 @@ for (const block of document.querySelectorAll<HTMLElement>('.wuji-code-block[dat
     output.textContent = text ?? '';
     output.hidden = text === undefined;
   };
-  panel.querySelector('button')!.addEventListener('click', () => {
+  panel.querySelector('.wuji-run-info button')!.addEventListener('click', () => {
     job?.abort();
+    panel.querySelector('details')?.removeAttribute('open');
     panel.hidden = true;
     output.textContent = status.textContent = '';
     button.focus({ preventScroll: true });

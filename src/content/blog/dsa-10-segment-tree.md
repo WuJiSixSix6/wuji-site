@@ -97,9 +97,10 @@ def range_ops(a, ops):
     for i, x in enumerate(a):
         tree.add(i, i + 1, x)
     answers = []
-    for op, x, y, *args in ops:
+    for command in ops:
+        op, x, y = command[:3]
         if op == 1:
-            tree.add(x - 1, y, args[0])
+            tree.add(x - 1, y, command[3])
         else:
             answers.append(tree.query(x - 1, y))
     return answers

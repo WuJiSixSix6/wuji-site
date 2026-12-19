@@ -10,6 +10,7 @@ import tempfile
 from pathlib import Path
 
 from wasmtime import wat2wasm
+from dsa import prepare
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -32,7 +33,24 @@ def source(spec):
     return text
 
 
+def dsa_sample(spec):
+    # One-based block numbers in reading order. Only explicitly listed templates
+    # enter the guest, never another example's driver or previous runtime state.
+    chapter = [s for s in SPECS if s["post"] == spec["post"]]
+    index = chapter.index(spec)
+    required = spec["requires"]
+    if required != sorted(set(required)) or not all(1 <= i <= index for i in required):
+        raise ValueError(f"Invalid prerequisites in {spec['post']} block {index + 1}")
+    parts = [source(chapter[i - 1]) for i in required]
+    parts.append(source(spec))
+    if spec["fixture"]:
+        parts.append(spec["fixture"])
+    return "\n\n\n".join(parts)
+
+
 def program(spec):
+    if spec["post"].startswith("dsa-"):
+        return prepare(dsa_sample(spec))
     code = source(spec)
     fixture = spec["fixture"]
     if spec["lang"] == "ts":
@@ -187,6 +205,7 @@ if __name__ == "__main__":
         HERE / name
         for name in [
             "build.py",
+            "dsa.py",
             "examples.json",
             "tensor.py",
             "python.c",

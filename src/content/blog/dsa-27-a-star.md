@@ -108,7 +108,7 @@ def slidingPuzzle(board):
     adj = [(1, 3), (0, 2, 4), (1, 5), (0, 4), (1, 3, 5), (2, 4)]
 
     def neighbors(s):
-        i = s.index(0)
+        i = list(s).index(0)
         for j in adj[i]:
             a = list(s)
             a[i], a[j] = a[j], a[i]

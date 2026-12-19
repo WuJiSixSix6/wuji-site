@@ -289,7 +289,8 @@ if (demos.length) headings.unshift({ depth: 2, slug: 'demo', text: '原理动画
   }
   const share = document.getElementById('copy-article-link-btn')!;
   share.addEventListener('click', () => copyText(share, location.href));
-  document.querySelectorAll<HTMLElement>('.wuji-code-block').forEach((block) => {
+  const blocks = document.querySelectorAll<HTMLElement>('.wuji-code-block');
+  blocks.forEach((block) => {
     const label = block.querySelector<HTMLElement>('.wuji-copy-label')!;
     block.querySelector('.wuji-copy-btn')?.addEventListener('click', () => {
       const lines = Array.from(block.querySelectorAll('.line')).map((line) => line.textContent);
@@ -297,6 +298,15 @@ if (demos.length) headings.unshift({ depth: 2, slug: 'demo', text: '原理动画
         label,
         lines.length ? lines.join('\n') : block.querySelector('pre code')?.textContent || '',
       );
+    });
+    const full = block.querySelector<HTMLButtonElement>('.wuji-copy-sample');
+    full?.addEventListener('click', () => {
+      const parts = (block.dataset.requires || '').split(',').filter(Boolean)
+        .map((n) => blocks[Number(n) - 1]);
+      const code = [...parts, block].map((part) => part.querySelector('pre code')!.textContent!.trim());
+      const driver = block.querySelector('.wuji-driver')?.textContent;
+      if (driver) code.push(driver);
+      copyText(full, code.join('\n\n\n') + '\n');
     });
   });
   const lightbox = document.querySelector<HTMLDialogElement>('#lightbox')!;
